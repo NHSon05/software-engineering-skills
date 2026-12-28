@@ -1,0 +1,1 @@
+../../../references/designing-interfaces/chapter-12-beyond-and-behind-the-screen/connected-devices.md

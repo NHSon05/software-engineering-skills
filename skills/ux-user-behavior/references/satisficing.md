@@ -1,0 +1,1 @@
+../../../references/designing-interfaces/chapter-01-designing-for-people/satisficing.md

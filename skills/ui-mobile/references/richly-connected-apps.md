@@ -1,0 +1,1 @@
+../../../references/designing-interfaces/chapter-06-mobile-interfaces/richly-connected-apps.md
