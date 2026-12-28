@@ -1,0 +1,881 @@
+{
+  "version": "4.0",
+  "skills": {
+    "ux-ui-audit": {
+      "chapter": 0,
+      "acceptance": [
+        "Every finding has evidence and impact.",
+        "Recommendations preserve required functionality.",
+        "Each high-priority finding has an acceptance test."
+      ]
+    },
+    "ux-user-behavior": {
+      "chapter": 1,
+      "acceptance": [
+        "Primary goal has a clear start and completion state.",
+        "Users can recover from mistakes.",
+        "Repeated work avoids unnecessary input."
+      ]
+    },
+    "ux-information-architecture": {
+      "chapter": 2,
+      "acceptance": [
+        "No important entity is orphaned.",
+        "Each screen has one primary purpose.",
+        "Labels match user terminology."
+      ]
+    },
+    "ux-navigation": {
+      "chapter": 3,
+      "acceptance": [
+        "Current location is identifiable.",
+        "Primary destinations are reachable without dead ends.",
+        "Deep links and back navigation work consistently."
+      ]
+    },
+    "ui-layout": {
+      "chapter": 4,
+      "acceptance": [
+        "Primary action and focal content are visually apparent.",
+        "No clipping at narrow or wide sizes.",
+        "Related items read as groups."
+      ]
+    },
+    "ui-visual-design": {
+      "chapter": 5,
+      "acceptance": [
+        "Visual design does not depend solely on color.",
+        "Text and controls remain legible.",
+        "Tokens and components are consistent."
+      ]
+    },
+    "ui-mobile": {
+      "chapter": 6,
+      "acceptance": [
+        "Primary tasks are possible without hover.",
+        "No unintended horizontal overflow.",
+        "Touch interactions provide clear feedback."
+      ]
+    },
+    "ui-list-and-collection": {
+      "chapter": 7,
+      "acceptance": [
+        "Selection and filter states persist appropriately.",
+        "No-results differs from errors and initial empty state.",
+        "Bulk actions clearly state their scope."
+      ]
+    },
+    "ui-actions-and-feedback": {
+      "chapter": 8,
+      "acceptance": [
+        "Primary versus secondary actions are apparent.",
+        "Pending actions cannot be accidentally repeated.",
+        "Destructive operations have proportionate recovery or confirmation."
+      ]
+    },
+    "ui-data-visualization": {
+      "chapter": 9,
+      "acceptance": [
+        "Every chart answers a stated question.",
+        "Units and time windows are visible.",
+        "Missing values are not silently shown as zero."
+      ]
+    },
+    "ui-forms-and-controls": {
+      "chapter": 10,
+      "acceptance": [
+        "Labels and input purposes remain visible.",
+        "Validation preserves other entered data.",
+        "Errors are actionable and keyboard reachable."
+      ]
+    },
+    "ui-design-system": {
+      "chapter": 11,
+      "acceptance": [
+        "Components cover interaction states and content variation.",
+        "Tokens express purpose rather than raw color alone.",
+        "Existing components are reused unless a documented gap exists."
+      ]
+    },
+    "ux-connected-and-assistive-systems": {
+      "chapter": 12,
+      "acceptance": [
+        "The user remains in control of consequential actions.",
+        "Permission and data boundaries are explicit.",
+        "All essential tasks have a practical fallback."
+      ]
+    }
+  },
+  "patterns": [
+    {
+      "name": "Safe Exploration",
+      "chapter": 1,
+      "skill": "ux-user-behavior",
+      "classification": "Named pattern from publisher's chapter contents",
+      "reference": "references/designing-interfaces/chapter-01-designing-for-people/safe-exploration.md"
+    },
+    {
+      "name": "Instant Gratification",
+      "chapter": 1,
+      "skill": "ux-user-behavior",
+      "classification": "Named pattern from publisher's chapter contents",
+      "reference": "references/designing-interfaces/chapter-01-designing-for-people/instant-gratification.md"
+    },
+    {
+      "name": "Satisficing",
+      "chapter": 1,
+      "skill": "ux-user-behavior",
+      "classification": "Named pattern from publisher's chapter contents",
+      "reference": "references/designing-interfaces/chapter-01-designing-for-people/satisficing.md"
+    },
+    {
+      "name": "Changes in Midstream",
+      "chapter": 1,
+      "skill": "ux-user-behavior",
+      "classification": "Named pattern from publisher's chapter contents",
+      "reference": "references/designing-interfaces/chapter-01-designing-for-people/changes-in-midstream.md"
+    },
+    {
+      "name": "Deferred Choices",
+      "chapter": 1,
+      "skill": "ux-user-behavior",
+      "classification": "Named pattern from publisher's chapter contents",
+      "reference": "references/designing-interfaces/chapter-01-designing-for-people/deferred-choices.md"
+    },
+    {
+      "name": "Incremental Construction",
+      "chapter": 1,
+      "skill": "ux-user-behavior",
+      "classification": "Named pattern from publisher's chapter contents",
+      "reference": "references/designing-interfaces/chapter-01-designing-for-people/incremental-construction.md"
+    },
+    {
+      "name": "Habituation",
+      "chapter": 1,
+      "skill": "ux-user-behavior",
+      "classification": "Named pattern from publisher's chapter contents",
+      "reference": "references/designing-interfaces/chapter-01-designing-for-people/habituation.md"
+    },
+    {
+      "name": "Microbreaks",
+      "chapter": 1,
+      "skill": "ux-user-behavior",
+      "classification": "Named pattern from publisher's chapter contents",
+      "reference": "references/designing-interfaces/chapter-01-designing-for-people/microbreaks.md"
+    },
+    {
+      "name": "Spatial Memory",
+      "chapter": 1,
+      "skill": "ux-user-behavior",
+      "classification": "Named pattern from publisher's chapter contents",
+      "reference": "references/designing-interfaces/chapter-01-designing-for-people/spatial-memory.md"
+    },
+    {
+      "name": "Prospective Memory",
+      "chapter": 1,
+      "skill": "ux-user-behavior",
+      "classification": "Named pattern from publisher's chapter contents",
+      "reference": "references/designing-interfaces/chapter-01-designing-for-people/prospective-memory.md"
+    },
+    {
+      "name": "Streamlined Repetition",
+      "chapter": 1,
+      "skill": "ux-user-behavior",
+      "classification": "Named pattern from publisher's chapter contents",
+      "reference": "references/designing-interfaces/chapter-01-designing-for-people/streamlined-repetition.md"
+    },
+    {
+      "name": "Keyboard Only",
+      "chapter": 1,
+      "skill": "ux-user-behavior",
+      "classification": "Named pattern from publisher's chapter contents",
+      "reference": "references/designing-interfaces/chapter-01-designing-for-people/keyboard-only.md"
+    },
+    {
+      "name": "Feature, Search, and Browse",
+      "chapter": 2,
+      "skill": "ux-information-architecture",
+      "classification": "Named pattern from publisher's chapter contents",
+      "reference": "references/designing-interfaces/chapter-02-information-architecture-and-application-structure/feature-search-and-browse.md"
+    },
+    {
+      "name": "Mobile Direct Access",
+      "chapter": 2,
+      "skill": "ux-information-architecture",
+      "classification": "Named pattern from publisher's chapter contents",
+      "reference": "references/designing-interfaces/chapter-02-information-architecture-and-application-structure/mobile-direct-access.md"
+    },
+    {
+      "name": "Streams and Feeds",
+      "chapter": 2,
+      "skill": "ux-information-architecture",
+      "classification": "Named pattern from publisher's chapter contents",
+      "reference": "references/designing-interfaces/chapter-02-information-architecture-and-application-structure/streams-and-feeds.md"
+    },
+    {
+      "name": "Media Browser",
+      "chapter": 2,
+      "skill": "ux-information-architecture",
+      "classification": "Named pattern from publisher's chapter contents",
+      "reference": "references/designing-interfaces/chapter-02-information-architecture-and-application-structure/media-browser.md"
+    },
+    {
+      "name": "Dashboard",
+      "chapter": 2,
+      "skill": "ux-information-architecture",
+      "classification": "Named pattern from publisher's chapter contents",
+      "reference": "references/designing-interfaces/chapter-02-information-architecture-and-application-structure/dashboard.md"
+    },
+    {
+      "name": "Canvas Plus Palette",
+      "chapter": 2,
+      "skill": "ux-information-architecture",
+      "classification": "Named pattern from publisher's chapter contents",
+      "reference": "references/designing-interfaces/chapter-02-information-architecture-and-application-structure/canvas-plus-palette.md"
+    },
+    {
+      "name": "Wizard",
+      "chapter": 2,
+      "skill": "ux-information-architecture",
+      "classification": "Named pattern from publisher's chapter contents",
+      "reference": "references/designing-interfaces/chapter-02-information-architecture-and-application-structure/wizard.md"
+    },
+    {
+      "name": "Settings Editor",
+      "chapter": 2,
+      "skill": "ux-information-architecture",
+      "classification": "Named pattern from publisher's chapter contents",
+      "reference": "references/designing-interfaces/chapter-02-information-architecture-and-application-structure/settings-editor.md"
+    },
+    {
+      "name": "Alternative Views",
+      "chapter": 2,
+      "skill": "ux-information-architecture",
+      "classification": "Named pattern from publisher's chapter contents",
+      "reference": "references/designing-interfaces/chapter-02-information-architecture-and-application-structure/alternative-views.md"
+    },
+    {
+      "name": "Many Workspaces",
+      "chapter": 2,
+      "skill": "ux-information-architecture",
+      "classification": "Named pattern from publisher's chapter contents",
+      "reference": "references/designing-interfaces/chapter-02-information-architecture-and-application-structure/many-workspaces.md"
+    },
+    {
+      "name": "Help Systems",
+      "chapter": 2,
+      "skill": "ux-information-architecture",
+      "classification": "Named pattern from publisher's chapter contents",
+      "reference": "references/designing-interfaces/chapter-02-information-architecture-and-application-structure/help-systems.md"
+    },
+    {
+      "name": "Tags",
+      "chapter": 2,
+      "skill": "ux-information-architecture",
+      "classification": "Named pattern from publisher's chapter contents",
+      "reference": "references/designing-interfaces/chapter-02-information-architecture-and-application-structure/tags.md"
+    },
+    {
+      "name": "Clear Entry Points",
+      "chapter": 3,
+      "skill": "ux-navigation",
+      "classification": "Named pattern from publisher's chapter contents",
+      "reference": "references/designing-interfaces/chapter-03-navigation-and-wayfinding/clear-entry-points.md"
+    },
+    {
+      "name": "Menu Page",
+      "chapter": 3,
+      "skill": "ux-navigation",
+      "classification": "Named pattern from publisher's chapter contents",
+      "reference": "references/designing-interfaces/chapter-03-navigation-and-wayfinding/menu-page.md"
+    },
+    {
+      "name": "Pyramid",
+      "chapter": 3,
+      "skill": "ux-navigation",
+      "classification": "Named pattern from publisher's chapter contents",
+      "reference": "references/designing-interfaces/chapter-03-navigation-and-wayfinding/pyramid.md"
+    },
+    {
+      "name": "Modal Panel",
+      "chapter": 3,
+      "skill": "ux-navigation",
+      "classification": "Named pattern from publisher's chapter contents",
+      "reference": "references/designing-interfaces/chapter-03-navigation-and-wayfinding/modal-panel.md"
+    },
+    {
+      "name": "Deep Links",
+      "chapter": 3,
+      "skill": "ux-navigation",
+      "classification": "Named pattern from publisher's chapter contents",
+      "reference": "references/designing-interfaces/chapter-03-navigation-and-wayfinding/deep-links.md"
+    },
+    {
+      "name": "Escape Hatch",
+      "chapter": 3,
+      "skill": "ux-navigation",
+      "classification": "Named pattern from publisher's chapter contents",
+      "reference": "references/designing-interfaces/chapter-03-navigation-and-wayfinding/escape-hatch.md"
+    },
+    {
+      "name": "Fat Menus",
+      "chapter": 3,
+      "skill": "ux-navigation",
+      "classification": "Named pattern from publisher's chapter contents",
+      "reference": "references/designing-interfaces/chapter-03-navigation-and-wayfinding/fat-menus.md"
+    },
+    {
+      "name": "Sitemap Footer",
+      "chapter": 3,
+      "skill": "ux-navigation",
+      "classification": "Named pattern from publisher's chapter contents",
+      "reference": "references/designing-interfaces/chapter-03-navigation-and-wayfinding/sitemap-footer.md"
+    },
+    {
+      "name": "Sign-In Tools",
+      "chapter": 3,
+      "skill": "ux-navigation",
+      "classification": "Named pattern from publisher's chapter contents",
+      "reference": "references/designing-interfaces/chapter-03-navigation-and-wayfinding/sign-in-tools.md"
+    },
+    {
+      "name": "Progress Indicator",
+      "chapter": 3,
+      "skill": "ux-navigation",
+      "classification": "Named pattern from publisher's chapter contents",
+      "reference": "references/designing-interfaces/chapter-03-navigation-and-wayfinding/progress-indicator.md"
+    },
+    {
+      "name": "Breadcrumbs",
+      "chapter": 3,
+      "skill": "ux-navigation",
+      "classification": "Named pattern from publisher's chapter contents",
+      "reference": "references/designing-interfaces/chapter-03-navigation-and-wayfinding/breadcrumbs.md"
+    },
+    {
+      "name": "Annotated Scroll Bar",
+      "chapter": 3,
+      "skill": "ux-navigation",
+      "classification": "Named pattern from publisher's chapter contents",
+      "reference": "references/designing-interfaces/chapter-03-navigation-and-wayfinding/annotated-scroll-bar.md"
+    },
+    {
+      "name": "Animated Transition",
+      "chapter": 3,
+      "skill": "ux-navigation",
+      "classification": "Named pattern from publisher's chapter contents",
+      "reference": "references/designing-interfaces/chapter-03-navigation-and-wayfinding/animated-transition.md"
+    },
+    {
+      "name": "Visual Framework",
+      "chapter": 4,
+      "skill": "ui-layout",
+      "classification": "Named pattern from publisher's chapter contents",
+      "reference": "references/designing-interfaces/chapter-04-layout-of-screen-elements/visual-framework.md"
+    },
+    {
+      "name": "Center Stage",
+      "chapter": 4,
+      "skill": "ui-layout",
+      "classification": "Named pattern from publisher's chapter contents",
+      "reference": "references/designing-interfaces/chapter-04-layout-of-screen-elements/center-stage.md"
+    },
+    {
+      "name": "Grid of Equals",
+      "chapter": 4,
+      "skill": "ui-layout",
+      "classification": "Named pattern from publisher's chapter contents",
+      "reference": "references/designing-interfaces/chapter-04-layout-of-screen-elements/grid-of-equals.md"
+    },
+    {
+      "name": "Titled Sections",
+      "chapter": 4,
+      "skill": "ui-layout",
+      "classification": "Named pattern from publisher's chapter contents",
+      "reference": "references/designing-interfaces/chapter-04-layout-of-screen-elements/titled-sections.md"
+    },
+    {
+      "name": "Module Tabs",
+      "chapter": 4,
+      "skill": "ui-layout",
+      "classification": "Named pattern from publisher's chapter contents",
+      "reference": "references/designing-interfaces/chapter-04-layout-of-screen-elements/module-tabs.md"
+    },
+    {
+      "name": "Accordion",
+      "chapter": 4,
+      "skill": "ui-layout",
+      "classification": "Named pattern from publisher's chapter contents",
+      "reference": "references/designing-interfaces/chapter-04-layout-of-screen-elements/accordion.md"
+    },
+    {
+      "name": "Collapsible Panels",
+      "chapter": 4,
+      "skill": "ui-layout",
+      "classification": "Named pattern from publisher's chapter contents",
+      "reference": "references/designing-interfaces/chapter-04-layout-of-screen-elements/collapsible-panels.md"
+    },
+    {
+      "name": "Movable Panels",
+      "chapter": 4,
+      "skill": "ui-layout",
+      "classification": "Named pattern from publisher's chapter contents",
+      "reference": "references/designing-interfaces/chapter-04-layout-of-screen-elements/movable-panels.md"
+    },
+    {
+      "name": "Vertical Stack",
+      "chapter": 6,
+      "skill": "ui-mobile",
+      "classification": "Named pattern from publisher's chapter contents",
+      "reference": "references/designing-interfaces/chapter-06-mobile-interfaces/vertical-stack.md"
+    },
+    {
+      "name": "Filmstrip",
+      "chapter": 6,
+      "skill": "ui-mobile",
+      "classification": "Named pattern from publisher's chapter contents",
+      "reference": "references/designing-interfaces/chapter-06-mobile-interfaces/filmstrip.md"
+    },
+    {
+      "name": "Touch Tools",
+      "chapter": 6,
+      "skill": "ui-mobile",
+      "classification": "Named pattern from publisher's chapter contents",
+      "reference": "references/designing-interfaces/chapter-06-mobile-interfaces/touch-tools.md"
+    },
+    {
+      "name": "Bottom Navigation",
+      "chapter": 6,
+      "skill": "ui-mobile",
+      "classification": "Named pattern from publisher's chapter contents",
+      "reference": "references/designing-interfaces/chapter-06-mobile-interfaces/bottom-navigation.md"
+    },
+    {
+      "name": "Collections and Cards",
+      "chapter": 6,
+      "skill": "ui-mobile",
+      "classification": "Named pattern from publisher's chapter contents",
+      "reference": "references/designing-interfaces/chapter-06-mobile-interfaces/collections-and-cards.md"
+    },
+    {
+      "name": "Infinite List",
+      "chapter": 6,
+      "skill": "ui-mobile",
+      "classification": "Named pattern from publisher's chapter contents",
+      "reference": "references/designing-interfaces/chapter-06-mobile-interfaces/infinite-list.md"
+    },
+    {
+      "name": "Generous Borders",
+      "chapter": 6,
+      "skill": "ui-mobile",
+      "classification": "Named pattern from publisher's chapter contents",
+      "reference": "references/designing-interfaces/chapter-06-mobile-interfaces/generous-borders.md"
+    },
+    {
+      "name": "Loading or Progress Indicators",
+      "chapter": 6,
+      "skill": "ui-mobile",
+      "classification": "Named pattern from publisher's chapter contents",
+      "reference": "references/designing-interfaces/chapter-06-mobile-interfaces/loading-or-progress-indicators.md"
+    },
+    {
+      "name": "Richly Connected Apps",
+      "chapter": 6,
+      "skill": "ui-mobile",
+      "classification": "Named pattern from publisher's chapter contents",
+      "reference": "references/designing-interfaces/chapter-06-mobile-interfaces/richly-connected-apps.md"
+    },
+    {
+      "name": "Two-Panel Selector or Split View",
+      "chapter": 7,
+      "skill": "ui-list-and-collection",
+      "classification": "Named pattern from publisher's chapter contents",
+      "reference": "references/designing-interfaces/chapter-07-lists-of-things/two-panel-selector-or-split-view.md"
+    },
+    {
+      "name": "One-Window Drilldown",
+      "chapter": 7,
+      "skill": "ui-list-and-collection",
+      "classification": "Named pattern from publisher's chapter contents",
+      "reference": "references/designing-interfaces/chapter-07-lists-of-things/one-window-drilldown.md"
+    },
+    {
+      "name": "List Inlay",
+      "chapter": 7,
+      "skill": "ui-list-and-collection",
+      "classification": "Named pattern from publisher's chapter contents",
+      "reference": "references/designing-interfaces/chapter-07-lists-of-things/list-inlay.md"
+    },
+    {
+      "name": "Cards",
+      "chapter": 7,
+      "skill": "ui-list-and-collection",
+      "classification": "Named pattern from publisher's chapter contents",
+      "reference": "references/designing-interfaces/chapter-07-lists-of-things/cards.md"
+    },
+    {
+      "name": "Thumbnail Grid",
+      "chapter": 7,
+      "skill": "ui-list-and-collection",
+      "classification": "Named pattern from publisher's chapter contents",
+      "reference": "references/designing-interfaces/chapter-07-lists-of-things/thumbnail-grid.md"
+    },
+    {
+      "name": "Carousel",
+      "chapter": 7,
+      "skill": "ui-list-and-collection",
+      "classification": "Named pattern from publisher's chapter contents",
+      "reference": "references/designing-interfaces/chapter-07-lists-of-things/carousel.md"
+    },
+    {
+      "name": "Pagination",
+      "chapter": 7,
+      "skill": "ui-list-and-collection",
+      "classification": "Named pattern from publisher's chapter contents",
+      "reference": "references/designing-interfaces/chapter-07-lists-of-things/pagination.md"
+    },
+    {
+      "name": "Jump to Item",
+      "chapter": 7,
+      "skill": "ui-list-and-collection",
+      "classification": "Named pattern from publisher's chapter contents",
+      "reference": "references/designing-interfaces/chapter-07-lists-of-things/jump-to-item.md"
+    },
+    {
+      "name": "Alpha/Numeric Scroller",
+      "chapter": 7,
+      "skill": "ui-list-and-collection",
+      "classification": "Named pattern from publisher's chapter contents",
+      "reference": "references/designing-interfaces/chapter-07-lists-of-things/alpha-numeric-scroller.md"
+    },
+    {
+      "name": "New-Item Row",
+      "chapter": 7,
+      "skill": "ui-list-and-collection",
+      "classification": "Named pattern from publisher's chapter contents",
+      "reference": "references/designing-interfaces/chapter-07-lists-of-things/new-item-row.md"
+    },
+    {
+      "name": "Button Groups",
+      "chapter": 8,
+      "skill": "ui-actions-and-feedback",
+      "classification": "Named pattern from publisher's chapter contents",
+      "reference": "references/designing-interfaces/chapter-08-actions-and-commands/button-groups.md"
+    },
+    {
+      "name": "Hover or Pop-Up Tools",
+      "chapter": 8,
+      "skill": "ui-actions-and-feedback",
+      "classification": "Named pattern from publisher's chapter contents",
+      "reference": "references/designing-interfaces/chapter-08-actions-and-commands/hover-or-pop-up-tools.md"
+    },
+    {
+      "name": "Action Panel",
+      "chapter": 8,
+      "skill": "ui-actions-and-feedback",
+      "classification": "Named pattern from publisher's chapter contents",
+      "reference": "references/designing-interfaces/chapter-08-actions-and-commands/action-panel.md"
+    },
+    {
+      "name": "Prominent “Done” Button or Assumed Next Step",
+      "chapter": 8,
+      "skill": "ui-actions-and-feedback",
+      "classification": "Named pattern from publisher's chapter contents",
+      "reference": "references/designing-interfaces/chapter-08-actions-and-commands/prominent-done-button-or-assumed-next-step.md"
+    },
+    {
+      "name": "Smart Menu Items",
+      "chapter": 8,
+      "skill": "ui-actions-and-feedback",
+      "classification": "Named pattern from publisher's chapter contents",
+      "reference": "references/designing-interfaces/chapter-08-actions-and-commands/smart-menu-items.md"
+    },
+    {
+      "name": "Preview",
+      "chapter": 8,
+      "skill": "ui-actions-and-feedback",
+      "classification": "Named pattern from publisher's chapter contents",
+      "reference": "references/designing-interfaces/chapter-08-actions-and-commands/preview.md"
+    },
+    {
+      "name": "Spinners and Loading Indicators",
+      "chapter": 8,
+      "skill": "ui-actions-and-feedback",
+      "classification": "Named pattern from publisher's chapter contents",
+      "reference": "references/designing-interfaces/chapter-08-actions-and-commands/spinners-and-loading-indicators.md"
+    },
+    {
+      "name": "Cancelability",
+      "chapter": 8,
+      "skill": "ui-actions-and-feedback",
+      "classification": "Named pattern from publisher's chapter contents",
+      "reference": "references/designing-interfaces/chapter-08-actions-and-commands/cancelability.md"
+    },
+    {
+      "name": "Multilevel Undo",
+      "chapter": 8,
+      "skill": "ui-actions-and-feedback",
+      "classification": "Named pattern from publisher's chapter contents",
+      "reference": "references/designing-interfaces/chapter-08-actions-and-commands/multilevel-undo.md"
+    },
+    {
+      "name": "Command History",
+      "chapter": 8,
+      "skill": "ui-actions-and-feedback",
+      "classification": "Named pattern from publisher's chapter contents",
+      "reference": "references/designing-interfaces/chapter-08-actions-and-commands/command-history.md"
+    },
+    {
+      "name": "Macros",
+      "chapter": 8,
+      "skill": "ui-actions-and-feedback",
+      "classification": "Named pattern from publisher's chapter contents",
+      "reference": "references/designing-interfaces/chapter-08-actions-and-commands/macros.md"
+    },
+    {
+      "name": "Datatips",
+      "chapter": 9,
+      "skill": "ui-data-visualization",
+      "classification": "Named pattern from publisher's chapter contents",
+      "reference": "references/designing-interfaces/chapter-09-showing-complex-data/datatips.md"
+    },
+    {
+      "name": "Data Spotlight",
+      "chapter": 9,
+      "skill": "ui-data-visualization",
+      "classification": "Named pattern from publisher's chapter contents",
+      "reference": "references/designing-interfaces/chapter-09-showing-complex-data/data-spotlight.md"
+    },
+    {
+      "name": "Dynamic Queries",
+      "chapter": 9,
+      "skill": "ui-data-visualization",
+      "classification": "Named pattern from publisher's chapter contents",
+      "reference": "references/designing-interfaces/chapter-09-showing-complex-data/dynamic-queries.md"
+    },
+    {
+      "name": "Data Brushing",
+      "chapter": 9,
+      "skill": "ui-data-visualization",
+      "classification": "Named pattern from publisher's chapter contents",
+      "reference": "references/designing-interfaces/chapter-09-showing-complex-data/data-brushing.md"
+    },
+    {
+      "name": "Multi-Y Graph",
+      "chapter": 9,
+      "skill": "ui-data-visualization",
+      "classification": "Named pattern from publisher's chapter contents",
+      "reference": "references/designing-interfaces/chapter-09-showing-complex-data/multi-y-graph.md"
+    },
+    {
+      "name": "Small Multiples",
+      "chapter": 9,
+      "skill": "ui-data-visualization",
+      "classification": "Named pattern from publisher's chapter contents",
+      "reference": "references/designing-interfaces/chapter-09-showing-complex-data/small-multiples.md"
+    },
+    {
+      "name": "Forgiving Format",
+      "chapter": 10,
+      "skill": "ui-forms-and-controls",
+      "classification": "Named pattern from publisher's chapter contents",
+      "reference": "references/designing-interfaces/chapter-10-forms-and-controls/forgiving-format.md"
+    },
+    {
+      "name": "Structured Format",
+      "chapter": 10,
+      "skill": "ui-forms-and-controls",
+      "classification": "Named pattern from publisher's chapter contents",
+      "reference": "references/designing-interfaces/chapter-10-forms-and-controls/structured-format.md"
+    },
+    {
+      "name": "Fill-in-the-Blanks",
+      "chapter": 10,
+      "skill": "ui-forms-and-controls",
+      "classification": "Named pattern from publisher's chapter contents",
+      "reference": "references/designing-interfaces/chapter-10-forms-and-controls/fill-in-the-blanks.md"
+    },
+    {
+      "name": "Input Hints",
+      "chapter": 10,
+      "skill": "ui-forms-and-controls",
+      "classification": "Named pattern from publisher's chapter contents",
+      "reference": "references/designing-interfaces/chapter-10-forms-and-controls/input-hints.md"
+    },
+    {
+      "name": "Input Prompt",
+      "chapter": 10,
+      "skill": "ui-forms-and-controls",
+      "classification": "Named pattern from publisher's chapter contents",
+      "reference": "references/designing-interfaces/chapter-10-forms-and-controls/input-prompt.md"
+    },
+    {
+      "name": "Password Strength Meter",
+      "chapter": 10,
+      "skill": "ui-forms-and-controls",
+      "classification": "Named pattern from publisher's chapter contents",
+      "reference": "references/designing-interfaces/chapter-10-forms-and-controls/password-strength-meter.md"
+    },
+    {
+      "name": "Autocompletion",
+      "chapter": 10,
+      "skill": "ui-forms-and-controls",
+      "classification": "Named pattern from publisher's chapter contents",
+      "reference": "references/designing-interfaces/chapter-10-forms-and-controls/autocompletion.md"
+    },
+    {
+      "name": "Drop-down Chooser",
+      "chapter": 10,
+      "skill": "ui-forms-and-controls",
+      "classification": "Named pattern from publisher's chapter contents",
+      "reference": "references/designing-interfaces/chapter-10-forms-and-controls/drop-down-chooser.md"
+    },
+    {
+      "name": "List Builder",
+      "chapter": 10,
+      "skill": "ui-forms-and-controls",
+      "classification": "Named pattern from publisher's chapter contents",
+      "reference": "references/designing-interfaces/chapter-10-forms-and-controls/list-builder.md"
+    },
+    {
+      "name": "Good Defaults and Smart Prefills",
+      "chapter": 10,
+      "skill": "ui-forms-and-controls",
+      "classification": "Named pattern from publisher's chapter contents",
+      "reference": "references/designing-interfaces/chapter-10-forms-and-controls/good-defaults-and-smart-prefills.md"
+    },
+    {
+      "name": "Error Messages",
+      "chapter": 10,
+      "skill": "ui-forms-and-controls",
+      "classification": "Named pattern from publisher's chapter contents",
+      "reference": "references/designing-interfaces/chapter-10-forms-and-controls/error-messages.md"
+    },
+    {
+      "name": "Visual hierarchy",
+      "chapter": 5,
+      "skill": "ui-visual-design",
+      "classification": "Supplementary principle/method; not counted as a named pattern",
+      "reference": "references/designing-interfaces/chapter-05-visual-style-and-aesthetics/visual-hierarchy.md"
+    },
+    {
+      "name": "Composition and spacing",
+      "chapter": 5,
+      "skill": "ui-visual-design",
+      "classification": "Supplementary principle/method; not counted as a named pattern",
+      "reference": "references/designing-interfaces/chapter-05-visual-style-and-aesthetics/composition-and-spacing.md"
+    },
+    {
+      "name": "Color",
+      "chapter": 5,
+      "skill": "ui-visual-design",
+      "classification": "Supplementary principle/method; not counted as a named pattern",
+      "reference": "references/designing-interfaces/chapter-05-visual-style-and-aesthetics/color.md"
+    },
+    {
+      "name": "Typography and readability",
+      "chapter": 5,
+      "skill": "ui-visual-design",
+      "classification": "Supplementary principle/method; not counted as a named pattern",
+      "reference": "references/designing-interfaces/chapter-05-visual-style-and-aesthetics/typography-and-readability.md"
+    },
+    {
+      "name": "Images and aesthetic tone",
+      "chapter": 5,
+      "skill": "ui-visual-design",
+      "classification": "Supplementary principle/method; not counted as a named pattern",
+      "reference": "references/designing-interfaces/chapter-05-visual-style-and-aesthetics/images-and-aesthetic-tone.md"
+    },
+    {
+      "name": "Skeuomorphic visual style",
+      "chapter": 5,
+      "skill": "ui-visual-design",
+      "classification": "Supplementary principle/method; not counted as a named pattern",
+      "reference": "references/designing-interfaces/chapter-05-visual-style-and-aesthetics/skeuomorphic-visual-style.md"
+    },
+    {
+      "name": "Illustrated visual style",
+      "chapter": 5,
+      "skill": "ui-visual-design",
+      "classification": "Supplementary principle/method; not counted as a named pattern",
+      "reference": "references/designing-interfaces/chapter-05-visual-style-and-aesthetics/illustrated-visual-style.md"
+    },
+    {
+      "name": "Flat visual style",
+      "chapter": 5,
+      "skill": "ui-visual-design",
+      "classification": "Supplementary principle/method; not counted as a named pattern",
+      "reference": "references/designing-interfaces/chapter-05-visual-style-and-aesthetics/flat-visual-style.md"
+    },
+    {
+      "name": "Minimalistic visual style",
+      "chapter": 5,
+      "skill": "ui-visual-design",
+      "classification": "Supplementary principle/method; not counted as a named pattern",
+      "reference": "references/designing-interfaces/chapter-05-visual-style-and-aesthetics/minimalistic-visual-style.md"
+    },
+    {
+      "name": "Adaptive/parametric visual style",
+      "chapter": 5,
+      "skill": "ui-visual-design",
+      "classification": "Supplementary principle/method; not counted as a named pattern",
+      "reference": "references/designing-interfaces/chapter-05-visual-style-and-aesthetics/adaptive-parametric-visual-style.md"
+    },
+    {
+      "name": "Atomic Design",
+      "chapter": 11,
+      "skill": "ui-design-system",
+      "classification": "Supplementary principle/method; not counted as a named pattern",
+      "reference": "references/designing-interfaces/chapter-11-ui-systems-and-atomic-design/atomic-design.md"
+    },
+    {
+      "name": "Component-based UI systems",
+      "chapter": 11,
+      "skill": "ui-design-system",
+      "classification": "Supplementary principle/method; not counted as a named pattern",
+      "reference": "references/designing-interfaces/chapter-11-ui-systems-and-atomic-design/component-based-ui-systems.md"
+    },
+    {
+      "name": "UI frameworks",
+      "chapter": 11,
+      "skill": "ui-design-system",
+      "classification": "Supplementary principle/method; not counted as a named pattern",
+      "reference": "references/designing-interfaces/chapter-11-ui-systems-and-atomic-design/ui-frameworks.md"
+    },
+    {
+      "name": "Smart systems",
+      "chapter": 12,
+      "skill": "ux-connected-and-assistive-systems",
+      "classification": "Supplementary principle/method; not counted as a named pattern",
+      "reference": "references/designing-interfaces/chapter-12-beyond-and-behind-the-screen/smart-systems.md"
+    },
+    {
+      "name": "Connected devices",
+      "chapter": 12,
+      "skill": "ux-connected-and-assistive-systems",
+      "classification": "Supplementary principle/method; not counted as a named pattern",
+      "reference": "references/designing-interfaces/chapter-12-beyond-and-behind-the-screen/connected-devices.md"
+    },
+    {
+      "name": "Anticipatory systems",
+      "chapter": 12,
+      "skill": "ux-connected-and-assistive-systems",
+      "classification": "Supplementary principle/method; not counted as a named pattern",
+      "reference": "references/designing-interfaces/chapter-12-beyond-and-behind-the-screen/anticipatory-systems.md"
+    },
+    {
+      "name": "Assistive systems",
+      "chapter": 12,
+      "skill": "ux-connected-and-assistive-systems",
+      "classification": "Supplementary principle/method; not counted as a named pattern",
+      "reference": "references/designing-interfaces/chapter-12-beyond-and-behind-the-screen/assistive-systems.md"
+    },
+    {
+      "name": "Natural user interfaces",
+      "chapter": 12,
+      "skill": "ux-connected-and-assistive-systems",
+      "classification": "Supplementary principle/method; not counted as a named pattern",
+      "reference": "references/designing-interfaces/chapter-12-beyond-and-behind-the-screen/natural-user-interfaces.md"
+    }
+  ]
+}

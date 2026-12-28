@@ -1,0 +1,18 @@
+{
+  "findings": [
+    {
+      "observation": "REPLACE with an actual observation or explicitly stated hypothesis",
+      "evidence": "",
+      "impact": "REPLACE with supported impact",
+      "status": "unverified",
+      "severity": "unassessed"
+    }
+  ],
+  "checks": [
+    {
+      "check": "REPLACE with a real acceptance test",
+      "status": "not_tested",
+      "evidence": ""
+    }
+  ]
+}
