@@ -1,4 +1,4 @@
-"""Every cataloged skill must exist, be registered for both CLIs, and have working links."""
+"""Every skill must exist, be registered for both CLIs, and have working links."""
 import json
 import unittest
 from pathlib import Path
@@ -8,7 +8,7 @@ BASES=("skills",".claude/skills",".agents/skills")
 class SkillLinks(unittest.TestCase):
     def test_every_skill_is_registered(self):
         catalog=json.loads((ROOT/"references/designing-interfaces/pattern-catalog.json").read_text(encoding="utf-8"))
-        for name in catalog["skills"]:
+        for name in {*catalog["skills"],*(p.name for p in (ROOT/"skills").iterdir() if p.is_dir())}:
             for base in BASES:
                 with self.subTest(skill=name,base=base):
                     self.assertTrue((ROOT/base/name/"SKILL.md").is_file())

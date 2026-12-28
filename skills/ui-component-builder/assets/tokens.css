@@ -1,0 +1,198 @@
+/* Design tokens for Tailwind CSS v4. Import once, right after @import "tailwindcss".
+   Palette (raw values) -> semantic roles (light/dark) -> Tailwind utilities.
+   Components use only the utilities from the last layer. */
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* 1. Palette. To rebrand, replace the brand ramp, then run scripts/check_tokens.py. */
+:root {
+  --palette-neutral-50: #f8fafc;
+  --palette-neutral-100: #f1f5f9;
+  --palette-neutral-200: #e2e8f0;
+  --palette-neutral-300: #cbd5e1;
+  --palette-neutral-400: #94a3b8;
+  --palette-neutral-500: #64748b;
+  --palette-neutral-600: #475569;
+  --palette-neutral-700: #334155;
+  --palette-neutral-800: #1e293b;
+  --palette-neutral-900: #0f172a;
+  --palette-neutral-950: #020617;
+
+  --palette-brand-50: #eff6ff;
+  --palette-brand-100: #dbeafe;
+  --palette-brand-200: #bfdbfe;
+  --palette-brand-300: #93c5fd;
+  --palette-brand-400: #60a5fa;
+  --palette-brand-500: #3b82f6;
+  --palette-brand-600: #2563eb;
+  --palette-brand-700: #1d4ed8;
+  --palette-brand-800: #1e40af;
+  --palette-brand-900: #1e3a8a;
+  --palette-brand-950: #172554;
+
+  --palette-danger-50: #fef2f2;
+  --palette-danger-100: #fee2e2;
+  --palette-danger-200: #fecaca;
+  --palette-danger-300: #fca5a5;
+  --palette-danger-400: #f87171;
+  --palette-danger-500: #ef4444;
+  --palette-danger-600: #dc2626;
+  --palette-danger-700: #b91c1c;
+  --palette-danger-800: #991b1b;
+  --palette-danger-900: #7f1d1d;
+  --palette-danger-950: #450a0a;
+
+  --palette-warning-50: #fffbeb;
+  --palette-warning-100: #fef3c7;
+  --palette-warning-200: #fde68a;
+  --palette-warning-300: #fcd34d;
+  --palette-warning-400: #fbbf24;
+  --palette-warning-500: #f59e0b;
+  --palette-warning-600: #d97706;
+  --palette-warning-700: #b45309;
+  --palette-warning-800: #92400e;
+  --palette-warning-900: #78350f;
+  --palette-warning-950: #451a03;
+
+  --palette-success-50: #f0fdf4;
+  --palette-success-100: #dcfce7;
+  --palette-success-200: #bbf7d0;
+  --palette-success-300: #86efac;
+  --palette-success-400: #4ade80;
+  --palette-success-500: #22c55e;
+  --palette-success-600: #16a34a;
+  --palette-success-700: #15803d;
+  --palette-success-800: #166534;
+  --palette-success-900: #14532d;
+  --palette-success-950: #052e16;
+
+  --palette-info-50: #f0f9ff;
+  --palette-info-100: #e0f2fe;
+  --palette-info-200: #bae6fd;
+  --palette-info-300: #7dd3fc;
+  --palette-info-400: #38bdf8;
+  --palette-info-500: #0ea5e9;
+  --palette-info-600: #0284c7;
+  --palette-info-700: #0369a1;
+  --palette-info-800: #075985;
+  --palette-info-900: #0c4a6e;
+  --palette-info-950: #082f49;
+}
+
+/* 2. Semantic roles. X-foreground is the text color that sits on X. */
+:root {
+  color-scheme: light;
+  --background: #ffffff;
+  --foreground: var(--palette-neutral-900);
+  --card: #ffffff;
+  --card-foreground: var(--palette-neutral-900);
+  --popover: #ffffff;
+  --popover-foreground: var(--palette-neutral-900);
+  --muted: var(--palette-neutral-100);
+  --muted-foreground: var(--palette-neutral-600);
+  --accent: var(--palette-neutral-100);
+  --accent-foreground: var(--palette-neutral-900);
+  --secondary: var(--palette-neutral-200);
+  --secondary-foreground: var(--palette-neutral-900);
+  --primary: var(--palette-brand-700);
+  --primary-foreground: #ffffff;
+  --danger: var(--palette-danger-700);
+  --danger-foreground: #ffffff;
+  --warning: var(--palette-warning-800);
+  --warning-foreground: #ffffff;
+  --success: var(--palette-success-800);
+  --success-foreground: #ffffff;
+  --info: var(--palette-info-800);
+  --info-foreground: #ffffff;
+  --border: var(--palette-neutral-200);
+  --input: var(--palette-neutral-500);
+  --ring: var(--palette-brand-600);
+}
+
+.dark {
+  color-scheme: dark;
+  --background: var(--palette-neutral-950);
+  --foreground: var(--palette-neutral-50);
+  --card: var(--palette-neutral-900);
+  --card-foreground: var(--palette-neutral-50);
+  --popover: var(--palette-neutral-900);
+  --popover-foreground: var(--palette-neutral-50);
+  --muted: var(--palette-neutral-800);
+  --muted-foreground: var(--palette-neutral-300);
+  --accent: var(--palette-neutral-800);
+  --accent-foreground: var(--palette-neutral-50);
+  --secondary: var(--palette-neutral-700);
+  --secondary-foreground: var(--palette-neutral-50);
+  --primary: var(--palette-brand-400);
+  --primary-foreground: var(--palette-neutral-950);
+  --danger: var(--palette-danger-400);
+  --danger-foreground: var(--palette-neutral-950);
+  --warning: var(--palette-warning-400);
+  --warning-foreground: var(--palette-neutral-950);
+  --success: var(--palette-success-400);
+  --success-foreground: var(--palette-neutral-950);
+  --info: var(--palette-info-400);
+  --info-foreground: var(--palette-neutral-950);
+  --border: var(--palette-neutral-800);
+  --input: var(--palette-neutral-500);
+  --ring: var(--palette-brand-400);
+}
+
+/* 3a. Type scale. base (1rem = 16px) is the anchor and equals component size "md".
+   rem, not px, so the browser's font-size setting still works. */
+@theme {
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 1.875rem;
+  --text-4xl: 2.25rem;
+
+  /* Drops Tailwind's default colors so bg-red-500 cannot compile.
+     Remove this line when adding tokens to a project that already uses them. */
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-black: #000000;
+}
+
+/* 3b. Utilities. inline is required because these reference other variables. */
+@theme inline {
+  /* --font-open-sans comes from next/font; other setups use the named families. */
+  --font-sans: var(--font-open-sans, "Open Sans Variable", "Open Sans"), ui-sans-serif, system-ui, sans-serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-danger: var(--danger);
+  --color-danger-foreground: var(--danger-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  /* shadcn/ui components call danger "destructive". */
+  --color-destructive: var(--danger);
+}
+
+@layer base {
+  body {
+    @apply bg-background font-sans text-base text-foreground;
+  }
+}

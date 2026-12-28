@@ -1,5 +1,5 @@
 {
-  "version": "4.0",
+  "version": "5.0",
   "skills": {
     "ux-ui-audit": {
       "chapter": 0,
@@ -94,7 +94,13 @@
       "acceptance": [
         "Components cover interaction states and content variation.",
         "Tokens express purpose rather than raw color alone.",
-        "Existing components are reused unless a documented gap exists."
+        "Existing components are reused unless a documented gap exists.",
+        "Inventory existing design tokens and component implementations before proposing new UI.",
+        "Record the reuse/configure/compose/extend/create decision and evidence; new shared components require a demonstrated gap.",
+        "Use approved semantic token roles for color, typography, geometry and motion; document exceptions to raw values.",
+        "Maintain meaningful component contracts, variants, states and accessibility instead of copying implementation.",
+        "Verify theme, responsive, keyboard, long-content and existing consumer behavior where applicable.",
+        "Document test evidence, Figma/code mapping, ownership, migration and unverified gaps."
       ]
     },
     "ux-connected-and-assistive-systems": {
@@ -876,6 +882,90 @@
       "skill": "ux-connected-and-assistive-systems",
       "classification": "Supplementary principle/method; not counted as a named pattern",
       "reference": "references/designing-interfaces/chapter-12-beyond-and-behind-the-screen/natural-user-interfaces.md"
+    },
+    {
+      "name": "Existing design system inventory",
+      "chapter": "11 extension",
+      "skill": "ui-design-system",
+      "classification": "Independent senior design-system engineering standard (not a named book pattern)",
+      "reference": "references/design-system/system-inventory.md"
+    },
+    {
+      "name": "Three-tier token architecture",
+      "chapter": "11 extension",
+      "skill": "ui-design-system",
+      "classification": "Independent senior design-system engineering standard (not a named book pattern)",
+      "reference": "references/design-system/token-architecture.md"
+    },
+    {
+      "name": "Semantic color and theme system",
+      "chapter": "11 extension",
+      "skill": "ui-design-system",
+      "classification": "Independent senior design-system engineering standard (not a named book pattern)",
+      "reference": "references/design-system/color-system.md"
+    },
+    {
+      "name": "Typography and text styles",
+      "chapter": "11 extension",
+      "skill": "ui-design-system",
+      "classification": "Independent senior design-system engineering standard (not a named book pattern)",
+      "reference": "references/design-system/typography-system.md"
+    },
+    {
+      "name": "Spacing, layout and motion foundations",
+      "chapter": "11 extension",
+      "skill": "ui-design-system",
+      "classification": "Independent senior design-system engineering standard (not a named book pattern)",
+      "reference": "references/design-system/layout-foundations.md"
+    },
+    {
+      "name": "Atomic Design composition and responsibility boundaries",
+      "chapter": "11 extension",
+      "skill": "ui-design-system",
+      "classification": "Independent senior design-system engineering standard (not a named book pattern)",
+      "reference": "references/design-system/atomic-composition.md"
+    },
+    {
+      "name": "Reuse-first component decision framework",
+      "chapter": "11 extension",
+      "skill": "ui-design-system",
+      "classification": "Independent senior design-system engineering standard (not a named book pattern)",
+      "reference": "references/design-system/reuse-first.md"
+    },
+    {
+      "name": "Component API, variants and properties",
+      "chapter": "11 extension",
+      "skill": "ui-design-system",
+      "classification": "Independent senior design-system engineering standard (not a named book pattern)",
+      "reference": "references/design-system/component-contract.md"
+    },
+    {
+      "name": "Component states and accessible interaction",
+      "chapter": "11 extension",
+      "skill": "ui-design-system",
+      "classification": "Independent senior design-system engineering standard (not a named book pattern)",
+      "reference": "references/design-system/states-accessibility.md"
+    },
+    {
+      "name": "Figma and code contract parity",
+      "chapter": "11 extension",
+      "skill": "ui-design-system",
+      "classification": "Independent senior design-system engineering standard (not a named book pattern)",
+      "reference": "references/design-system/figma-code-parity.md"
+    },
+    {
+      "name": "Component testing and quality gates",
+      "chapter": "11 extension",
+      "skill": "ui-design-system",
+      "classification": "Independent senior design-system engineering standard (not a named book pattern)",
+      "reference": "references/design-system/testing-quality-gates.md"
+    },
+    {
+      "name": "Design system ownership and incremental migration",
+      "chapter": "11 extension",
+      "skill": "ui-design-system",
+      "classification": "Independent senior design-system engineering standard (not a named book pattern)",
+      "reference": "references/design-system/governance-migration.md"
     }
   ]
 }

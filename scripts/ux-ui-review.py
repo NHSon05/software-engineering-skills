@@ -10,6 +10,10 @@ CATALOG = ROOT / "references" / "designing-interfaces" / "pattern-catalog.json"
 STOP = set("a an and are as at be by can for from has have in is it of on or that the this to use users user when with without do not using need needs must should may all one each its your their".split())
 # Small Vietnamese-to-English vocabulary assists retrieval, not language translation.
 VI = {
+    "tái sử dụng":"reuse existing component duplicate", "màu sắc":"color palette theme",
+    "biến màu":"color variable token", "kiểu chữ":"typography text style", "chữ":"typography text",
+    "thành phần":"component", "thiết kế hệ thống":"design system", "đồng nhất":"consistency semantic",
+    "kích thước":"size spacing", "khoảng cách":"spacing gap", "tái cấu trúc":"migration refactor",
     "điều hướng":"navigation routes", "thanh bên":"sidebar navigation", "biểu mẫu":"form input",
     "tìm kiếm":"search", "lọc":"filter", "danh sách":"list collection", "bảng":"table",
     "nút":"button action", "nhập liệu":"input form", "lỗi":"error failure",
@@ -62,7 +66,7 @@ def load_catalog():
     data=json.loads(CATALOG.read_text(encoding="utf-8"))
     for item in data["patterns"]:
         path=(ROOT/item["reference"]).resolve()
-        if not path.is_relative_to(ROOT/"references"/"designing-interfaces"):
+        if not any(path.is_relative_to(ROOT/"references"/area) for area in ("designing-interfaces", "design-system")):
             raise ValueError("Reference outside canonical directory: "+item["reference"])
         doc=path.read_text(encoding="utf-8")
         sections={}

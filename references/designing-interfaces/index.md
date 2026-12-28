@@ -1,4 +1,4 @@
-# Designing Interfaces — Canonical Reference Index v4.0
+# Designing Interfaces — Canonical Reference Index v5.0
 
 92 named patterns; 18 supplementary principles and methods; 12 chapters. The chapter mapping is based on the publisher's public contents. Guidance is independently authored.
 
@@ -25,3 +25,7 @@ Source: https://www.oreilly.com/library/view/designing-interfaces-3rd/9781492051
 - [Machine-readable catalog](pattern-catalog.json)
 
 The skill references are relative symbolic links to this directory. Edit canonical guides here, not the skill link targets separately.
+
+## Independent senior design-system extension
+
+- [12 senior engineering standards and examples](../design-system/senior-standards.md) (not counted as book patterns).

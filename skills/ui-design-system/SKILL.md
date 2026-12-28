@@ -1,6 +1,6 @@
 ---
 name: ui-design-system
-description: "Build and govern a reusable design system. Use when asked to create design tokens, component APIs, variants, reusable UI patterns, or a Figma-to-code handoff."
+description: "Establish, audit, and evolve a reusable design system with senior-level engineering judgment. Use when asked to define color/text variables, design tokens, typography, atomic design, Figma and code component contracts, reusable UI primitives, variants, component states, theme consistency, accessibility, or a reuse-first component strategy."
 ---
 
 # Build and govern a reusable design system
@@ -30,6 +30,32 @@ python3 scripts/review.py --skill ui-design-system --phase after --task "Actual 
 Optionally repeat --selected-pattern with exact names to include their acceptance tests. Review unresolved findings and corrective alternatives, then retest any implemented fixes. If no evidence exists, omit the evidence argument and explicitly report that the review is unverified. If hook execution is unavailable, follow the same review manually and disclose that the hook could not run. Never fabricate findings or pass results.
 
 The project also provides native hooks for Codex and Claude Code; see hooks/native-review.md at the repository root. Keep this portable workflow as the fallback when native activation is not detected.
+
+## Senior design system rules — mandatory
+
+Read [references/senior-standards.md](references/senior-standards.md) and select the relevant standards. For every new component or screen, inspect actual existing components, exports, usages, tokens and libraries first. Do not assume a framework, brand palette or Figma access. Do not introduce an alternate system while a compatible system exists.
+
+### Reuse-first decision
+Follow **reuse → configure → compose → extend → create** in that order. Document evidence and the reason for moving to the next option. Create a new component only when its distinct contract or demonstrated gap justifies it. Avoid both copy-paste forks and speculative abstraction.
+
+### Design foundations
+- Canonical tokens: primitive values → semantic roles → optional component tokens. Use semantic roles in UI code. Never introduce arbitrary styling values into owned reusable components without a documented exception.
+- Reuse semantic color roles, theme mappings, text styles, spacing, radius, elevation and motion. Test meaningful contrast and content behavior rather than importing an arbitrary palette.
+- Atomic Design is a composition methodology, not an enforced folder structure; keep shared components independent of feature-specific orchestration.
+- Align Figma variable/style names with code contracts; use the existing tooling and maintain one source of truth.
+
+### Component review
+Use [references/component-spec-template.md](references/component-spec-template.md) for new or materially changed shared components. Require meaningful public props, variants, slots, state ownership, accessible names, focus and keyboard behavior, responsive constraints, asynchronous feedback and real consumer tests. Review applicable state coverage rather than adding meaningless variants.
+
+### Required final output
+Use [references/design-system-review-template.md](references/design-system-review-template.md) and provide:
+1. Inventory with exact paths or verified Figma references.
+2. Reuse decisions and alternatives; reasons for any new component or token.
+3. Proposed token mapping, component contract, interaction states and compatibility.
+4. Actual verification evidence, untested gaps, affected consumers and migration/ownership decisions.
+
+Prefer small, compatible changes over system-wide rewrites. Do not claim compliance or design/code parity unless actually verified. The examples [references/tokens.example.css](references/tokens.example.css), [references/component-contract.example.ts](references/component-contract.example.ts) and [references/figma-token-mapping.example.md](references/figma-token-mapping.example.md) are optional starting points, not a prescribed style or dependency.
+ 
 
 ## Workflow
 
