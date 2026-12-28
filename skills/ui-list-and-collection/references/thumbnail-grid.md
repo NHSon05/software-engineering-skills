@@ -1,0 +1,1 @@
+../../../references/designing-interfaces/chapter-07-lists-of-things/thumbnail-grid.md

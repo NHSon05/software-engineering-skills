@@ -1,0 +1,1 @@
+../../../references/designing-interfaces/chapter-02-information-architecture-and-application-structure/settings-editor.md
