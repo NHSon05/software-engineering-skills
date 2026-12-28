@@ -1,0 +1,1 @@
+../../../references/design-system/component-spec-template.md

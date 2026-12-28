@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate repository-ready UX/UI skills v4.0 (standard library only)."""
+"""Generate repository-ready UX/UI skills v5.0 (standard library only)."""
 import argparse
 import hashlib
 import json
@@ -8,7 +8,7 @@ import os
 from pathlib import Path
 
 SOURCE = "https://www.oreilly.com/library/view/designing-interfaces-3rd/9781492051954/"
-VERSION = "4.0"
+VERSION = "5.0"
 SUPPLEMENTARY = {5, 11, 12}
 
 CHAPTERS = {1: 'Designing for People',
@@ -1182,7 +1182,7 @@ def index_doc(ch):
     ])
 
 def catalog():
-    parts=["# Designing Interfaces — UX/UI skill catalog v4.0","",
+    parts=["# Designing Interfaces — UX/UI skill catalog v5.0","",
            "Reference edition: *Designing Interfaces*, 3rd ed., Jenifer Tidwell, Charles Brewer, Aynne Valencia.",
            f"Primary source for names and classification: {SOURCE}. Original application guidance, not the textbook's wording or illustrations.","",
            "Coverage: 92 entries under the named-pattern headings in chapters 1–4 and 6–10; 18 separately marked supplementary topics for chapters 5, 11 and 12.","",
@@ -1417,7 +1417,7 @@ def canonical_catalog():
     }
 
 def canonical_index():
-    lines=["# Designing Interfaces — Canonical Reference Index v4.0","",
+    lines=["# Designing Interfaces — Canonical Reference Index v5.0","",
            "92 named patterns; 18 supplementary principles and methods; 12 chapters. The chapter mapping is based on the publisher's public contents. Guidance is independently authored.","",
            f"Source: {SOURCE}","","## Chapters",""]
     for ch,title in CHAPTERS.items():
@@ -1686,7 +1686,7 @@ python3 -m unittest discover -s tests -p test_native_review.py
 This test suite simulates documented native event payloads. It does not start an LLM session, certify all versions, or test enterprise policies. Review the CLI hook status and conduct a real smoke test after installation.
 """
 
-def plan(root):
+def plan_v4(root):
     files,links=plan_v3(root)
     files[root/"hooks"/"native-review.py"]=NATIVE_HOOK
     files[root/"hooks"/"native-review.md"]=NATIVE_DOC
@@ -1705,12 +1705,877 @@ def plan(root):
     files[root/"hooks"/"review-contract.md"]=HOOK_CONTRACT.replace("A host-specific hook adapter is not installed; agents that ignore skill instructions will not run it automatically.","Project-local native adapters are provided for Codex and Claude Code. See native-review.md for activation coverage, trust and fallback.")
     return files,links
 
+
+V4_HASHES = {'hooks/evidence-template.json': '920f766ba06fb2c5fd374a846d3a96054920b1b4f530d4b6b1016dbfa5c4ad4a',
+ 'hooks/native-review.md': '1ff30c815a0109d7599d19477a32c102a2030772aa9de950b0c0fad8393d720d',
+ 'hooks/native-review.py': 'c31e383050435afbe4405fe690c4dcf5bb70d2d90cf1bf861f5ed2c2cf8f7303',
+ 'hooks/review-contract.md': '54097d4dff816633217f43a74040dd79db077a3161c8c5a43e09ef17d7ef4ed8',
+ 'references/designing-interfaces/audit/pattern-catalog.md': '17dee8c0b313db842df7696be065fac912221ef7f7c5f551eeaf3ac40cb84f6e',
+ 'references/designing-interfaces/audit/patterns.md': 'f90cca0f517db5afc551cfe7454b1b0ec3e4376ba2573afaba6145f07306efc5',
+ 'references/designing-interfaces/chapter-01-designing-for-people/changes-in-midstream.md': '7d6c0d93a214666ed61a69846d2716d460b5e645e4d51a5216166c223cdfba51',
+ 'references/designing-interfaces/chapter-01-designing-for-people/deferred-choices.md': '29215ebd3f950907eaa6b6b3436f25b63a31d37c04f6f6b6fcc7c7ca39db5a61',
+ 'references/designing-interfaces/chapter-01-designing-for-people/habituation.md': 'd604db4ebc892e21557fe05873624d78db45fd40645846a7e6fa8501fa975297',
+ 'references/designing-interfaces/chapter-01-designing-for-people/incremental-construction.md': 'bd7e99cadd96be9a3749d2d24dc70393c6e2dd9fca8909318d7ee6b9e9f9f1cc',
+ 'references/designing-interfaces/chapter-01-designing-for-people/instant-gratification.md': 'e4dec2e69dedcebcb9e897c7b57776ed892780d0ffd2107f3fab53bda497ca1f',
+ 'references/designing-interfaces/chapter-01-designing-for-people/keyboard-only.md': '2e5521d12aab05df9de9c127ad011c79d802b0c47187e24f03530a1c4accc7ca',
+ 'references/designing-interfaces/chapter-01-designing-for-people/microbreaks.md': 'cdee30003f60ee18f77dd9bea86e340be86b41cd07aa7de028b286306d1a88f3',
+ 'references/designing-interfaces/chapter-01-designing-for-people/patterns.md': 'c75e1a3660d3ef55b56a5c46aa13d7b3d3611fff48079e252cd21d4535a19e67',
+ 'references/designing-interfaces/chapter-01-designing-for-people/prospective-memory.md': 'f483139e1def1d77807ef5ac875df756477c8cfb4c48a21b5a8ca30c548d0c2a',
+ 'references/designing-interfaces/chapter-01-designing-for-people/safe-exploration.md': '467f3ea8040e76d1d20cf6ac7a5e5b7835606a85c765696519ba0a2ee7c6ca9d',
+ 'references/designing-interfaces/chapter-01-designing-for-people/satisficing.md': '74257fa5f982f4c78b1b7f66eeaae91a1990f7be6b4aa916dc8f004a4b59fa9a',
+ 'references/designing-interfaces/chapter-01-designing-for-people/spatial-memory.md': 'c05da2881d3357692e43a89d0a405aa4a6c0aad4d4b599a918bbcd3845f1949d',
+ 'references/designing-interfaces/chapter-01-designing-for-people/streamlined-repetition.md': '83cf46df2d1392a1a8ea6afae3de55dddc649d6183929e3afd296280b23fb584',
+ 'references/designing-interfaces/chapter-02-information-architecture-and-application-structure/alternative-views.md': '232ed3cc03768169999cc5c1b4c5962b162811547d3232371adedcc0ec17bcac',
+ 'references/designing-interfaces/chapter-02-information-architecture-and-application-structure/canvas-plus-palette.md': '34b23327267e754955e716ac9a906797b310c98e7749831bdec36e6f0676f1c8',
+ 'references/designing-interfaces/chapter-02-information-architecture-and-application-structure/dashboard.md': '4f5bff761421ce36beccde25e3d3bcc4b968c678538c8071d1990ec7231884cb',
+ 'references/designing-interfaces/chapter-02-information-architecture-and-application-structure/feature-search-and-browse.md': '1e9114f1848867477003bcba0c9bf13a916c8a67ecfc67d8ced8655705d40904',
+ 'references/designing-interfaces/chapter-02-information-architecture-and-application-structure/help-systems.md': '028eda3ce804179f87199c2d48e1f03f413ec33043891312d2d8d7d2d7e07aba',
+ 'references/designing-interfaces/chapter-02-information-architecture-and-application-structure/many-workspaces.md': '0403d951f271e4ad8822c476c1954f2bbabbf48b85d01756ba0f84e62e46f623',
+ 'references/designing-interfaces/chapter-02-information-architecture-and-application-structure/media-browser.md': 'f35f1f5b85dfe6af7bc41c9771b27417eed0c8965bb7e2c29f3caf7b4d4c5993',
+ 'references/designing-interfaces/chapter-02-information-architecture-and-application-structure/mobile-direct-access.md': '1083337da59a99c8ca3a766a762f66a5a286592952769090d3eebfb34db4b6cf',
+ 'references/designing-interfaces/chapter-02-information-architecture-and-application-structure/patterns.md': '47eb902dc783a465ce4563cd3675fffb1c150ae1cff2856f7fe99808e68da84c',
+ 'references/designing-interfaces/chapter-02-information-architecture-and-application-structure/settings-editor.md': '82ccaa6eee7f0cb7aac0314f50085dd1fb73d4b65b4432266199c716d17a1520',
+ 'references/designing-interfaces/chapter-02-information-architecture-and-application-structure/streams-and-feeds.md': 'e46159bbecd311b16e0115c228aa4674212cd59e6b3ac5b9f1c35884749145e4',
+ 'references/designing-interfaces/chapter-02-information-architecture-and-application-structure/tags.md': 'b488ff9abb54e5298ae5f4478538f1827f8023dcbfa499f52cea35304eefdcad',
+ 'references/designing-interfaces/chapter-02-information-architecture-and-application-structure/wizard.md': 'b6cf492db48b4998d7b55a4fa081816d28d98c8daf25dfd1feff5e96142d146a',
+ 'references/designing-interfaces/chapter-03-navigation-and-wayfinding/animated-transition.md': 'f273cab77d292c3ed97438c3e44821d1cc2da6809a0d352f6b47570e4de10358',
+ 'references/designing-interfaces/chapter-03-navigation-and-wayfinding/annotated-scroll-bar.md': 'a2048716f0ec4d787378f71071ed8601e27b639de2dee43082a61e34b3c46308',
+ 'references/designing-interfaces/chapter-03-navigation-and-wayfinding/breadcrumbs.md': '105d228072b612f21f12b9e8a73fe22ed71232fdaa4914a1c7b5dde1952db197',
+ 'references/designing-interfaces/chapter-03-navigation-and-wayfinding/clear-entry-points.md': '6b3bd26fabe2f446cc9f38830d46dd31ae82a2795a89e5b8a846c6035e752fc6',
+ 'references/designing-interfaces/chapter-03-navigation-and-wayfinding/deep-links.md': 'd2a2a3f82b88ced03d2199c8139787c36f7cafca17c6c1a959379fd64572927c',
+ 'references/designing-interfaces/chapter-03-navigation-and-wayfinding/escape-hatch.md': 'e27f319968dfdfd4710cfc1bde4e72b9ac446780df7c956ac9285496a11f2f51',
+ 'references/designing-interfaces/chapter-03-navigation-and-wayfinding/fat-menus.md': '7eef311c40249ec468ae9c079a95e5ea5dd3264add0c2000a6a651e5dca17540',
+ 'references/designing-interfaces/chapter-03-navigation-and-wayfinding/menu-page.md': 'c3c0bc38a149adaacb3034509488c77bef035219e3b2c91f996ef876b9ffff60',
+ 'references/designing-interfaces/chapter-03-navigation-and-wayfinding/modal-panel.md': '092dd7626903eb5e543998215af31c69ac95b6570e69f1c4dc0c226ce0c5970d',
+ 'references/designing-interfaces/chapter-03-navigation-and-wayfinding/patterns.md': '2d7574fd0751301146ccc235cd57f39b059dcef85dae911a557631eb721a9f76',
+ 'references/designing-interfaces/chapter-03-navigation-and-wayfinding/progress-indicator.md': '118e346ed9e07b30258c89564beff639969738bae99d36141e2062844789170c',
+ 'references/designing-interfaces/chapter-03-navigation-and-wayfinding/pyramid.md': '26601959ad9b22eb9c75b8066faddcb0fdb4e17247a332d7fc86c9b51ead7f2c',
+ 'references/designing-interfaces/chapter-03-navigation-and-wayfinding/sign-in-tools.md': 'dbb44d5f105d4c7f607c440d9291f0cdb37e2dee9d5d9a523eeb3ca76d50d004',
+ 'references/designing-interfaces/chapter-03-navigation-and-wayfinding/sitemap-footer.md': '9d97727a85f5e14cbd79b510a0284b1fd65a254db30ec792bd143e3e64df3fae',
+ 'references/designing-interfaces/chapter-04-layout-of-screen-elements/accordion.md': '43e19b9e6de7ea66d7b961c9561fa09e795dfbc98a25b75d9f2f7c2d4193d491',
+ 'references/designing-interfaces/chapter-04-layout-of-screen-elements/center-stage.md': '3173f8298f2d34ca4f358b9707609339a18037cb84e5ef69fd19dff1086a96d6',
+ 'references/designing-interfaces/chapter-04-layout-of-screen-elements/collapsible-panels.md': 'd1ce4b73f7d54c5fa3fca6497b509e443d3db92e707ad21a08e5c72120f7b622',
+ 'references/designing-interfaces/chapter-04-layout-of-screen-elements/grid-of-equals.md': 'b6052f42bb56f0b5e944bb4eb7579072a6ac1c982f8d2e4e5fea78f703df51c9',
+ 'references/designing-interfaces/chapter-04-layout-of-screen-elements/module-tabs.md': '783467f0e34497baca5c63dfd726fd867edbf14d7b785393fe2f8c74a9530efa',
+ 'references/designing-interfaces/chapter-04-layout-of-screen-elements/movable-panels.md': 'd88e7c6439d1e229df1cccf4e18df68528ecb88c39456091093c84f323522cec',
+ 'references/designing-interfaces/chapter-04-layout-of-screen-elements/patterns.md': 'ae35db8f1c9c5aa99d1da65f42e4fe3178ef79327a656e8e96b42084a37478b3',
+ 'references/designing-interfaces/chapter-04-layout-of-screen-elements/titled-sections.md': 'e52e86b32ae5dd66a076cd97ba01efcb6896c80d4bfef765190aec371c254f9c',
+ 'references/designing-interfaces/chapter-04-layout-of-screen-elements/visual-framework.md': 'eb45d60cabc18c63b2fee1afabd1e3a18cae424f25257bbdad5afd2cad2668e3',
+ 'references/designing-interfaces/chapter-05-visual-style-and-aesthetics/adaptive-parametric-visual-style.md': '6fa5edeeef4d4f496a6d96e5cfeae67274f56c3f90c4f1af4113ea0f52399ab0',
+ 'references/designing-interfaces/chapter-05-visual-style-and-aesthetics/color.md': '5a50022a2a3bd822f40fc3921f9b92c0ae7cddf81fd7e7311e6195868c0e1f37',
+ 'references/designing-interfaces/chapter-05-visual-style-and-aesthetics/composition-and-spacing.md': 'd1dd0634c0661a08c30611252dea09cf76bbb5705b0b98d7a85ebd66956e66b6',
+ 'references/designing-interfaces/chapter-05-visual-style-and-aesthetics/flat-visual-style.md': '2a1928ee71c067600b92c43bbb215b118c78ca847dac0e501d8b7ecc567bf2c3',
+ 'references/designing-interfaces/chapter-05-visual-style-and-aesthetics/illustrated-visual-style.md': '37b0a97c9d4d3cc3432e7cb784858d16a070c13fc2ded56fa15ef5566d904e0d',
+ 'references/designing-interfaces/chapter-05-visual-style-and-aesthetics/images-and-aesthetic-tone.md': '2a4763d74cb634a8548d8cd17c94a2146d4f3d61d8609347524522874f7c1f8a',
+ 'references/designing-interfaces/chapter-05-visual-style-and-aesthetics/minimalistic-visual-style.md': '204c3ecbb14571c7bf3ce9f2b86c2747a674f826b976ee7d8498029afeab939e',
+ 'references/designing-interfaces/chapter-05-visual-style-and-aesthetics/patterns.md': '935117abab258e59d7cb9de17296d42e2b865503bbf6b00445575f93c86f65df',
+ 'references/designing-interfaces/chapter-05-visual-style-and-aesthetics/skeuomorphic-visual-style.md': '302d2581f36bb0815821d720f5cc0cccd94c8c8f884f1229f6506e6d5bb8206d',
+ 'references/designing-interfaces/chapter-05-visual-style-and-aesthetics/typography-and-readability.md': '5648c3715a0a10f43abd01aaf4d3e45eefa8a3ae1fcde84e9f80b8b24b58fbdc',
+ 'references/designing-interfaces/chapter-05-visual-style-and-aesthetics/visual-hierarchy.md': '583b7034652931129eea7b21c76f1adbadee8939cb14beeab883cee93c77ab60',
+ 'references/designing-interfaces/chapter-06-mobile-interfaces/bottom-navigation.md': '6c7d48cc354ae8227f5838d951c6002feeaa1ad9095dfc48eeda993751784b77',
+ 'references/designing-interfaces/chapter-06-mobile-interfaces/collections-and-cards.md': 'af62d23a8fd8058d17ed0375113a49983dff39478c410113dba0f1b2a4bc3cc1',
+ 'references/designing-interfaces/chapter-06-mobile-interfaces/filmstrip.md': 'd4dfa227de62a9cd84590b1e79cc37c15815547ce954ff63c9f831b1b65a8356',
+ 'references/designing-interfaces/chapter-06-mobile-interfaces/generous-borders.md': '155678941c672338b9c376cf7187a275c833070ec8df9ea15b2c2709c807005f',
+ 'references/designing-interfaces/chapter-06-mobile-interfaces/infinite-list.md': 'e0394e73a7423336caad4fe75bf3860d892a3e297c7db140e5adedb300b6ba9b',
+ 'references/designing-interfaces/chapter-06-mobile-interfaces/loading-or-progress-indicators.md': '998538ed573d35ac842f0cb2ec761910a147f1bc00c6d9a1e7e50ca8ea94f3bc',
+ 'references/designing-interfaces/chapter-06-mobile-interfaces/patterns.md': '3bc173957cc3a5af6e0c64ba52147faeb098c5a3bcf525b87a053685d3f1eca3',
+ 'references/designing-interfaces/chapter-06-mobile-interfaces/richly-connected-apps.md': 'fe081e93b85e28f1bb769d8c94486d50554fbffad0de19f166fc636326366c48',
+ 'references/designing-interfaces/chapter-06-mobile-interfaces/touch-tools.md': '881996f651be6decee756c0f4548525adc484f3618725842004e939a912062d7',
+ 'references/designing-interfaces/chapter-06-mobile-interfaces/vertical-stack.md': '89e785070ef881d272d94824f84e6f975a1a49191651531cf69d1a95c4494429',
+ 'references/designing-interfaces/chapter-07-lists-of-things/alpha-numeric-scroller.md': '0825785664362760e372724f0dc661849f48526342368e9517aaf6a7ddda9f97',
+ 'references/designing-interfaces/chapter-07-lists-of-things/cards.md': '38f24280fa0a7e85740d8c2147b7d9a5574a496d9305a35d5f3cc2a1e87b90fe',
+ 'references/designing-interfaces/chapter-07-lists-of-things/carousel.md': '35a53a6132d272b584441998898f482b9ca3a3a2a1a4d9d9069dba024637f6cf',
+ 'references/designing-interfaces/chapter-07-lists-of-things/jump-to-item.md': '82bfa5ea71c490fc8fbb5340775e09677f4a4edfd3278cc5f82f4a28d11889de',
+ 'references/designing-interfaces/chapter-07-lists-of-things/list-inlay.md': '9508111771d87ac7f868fbaf23bd56f9671bc578d2fe1c32f665690512885786',
+ 'references/designing-interfaces/chapter-07-lists-of-things/new-item-row.md': 'd06e1a5afeaa3167e5327a5050e744e1a6ebae1a095f6e3d0e020387b58ad2e2',
+ 'references/designing-interfaces/chapter-07-lists-of-things/one-window-drilldown.md': '7c4aa48da73ee98e24bbcb1c14b95254c45cb900162cbb68f499222b8186d139',
+ 'references/designing-interfaces/chapter-07-lists-of-things/pagination.md': '32d4644c4f9bceb1cfec1f1b22f0fde9820c46fc9f7f872dde172abaf05e4118',
+ 'references/designing-interfaces/chapter-07-lists-of-things/patterns.md': '5b5599b29166d905b37cc0fd789dcc63ada4185c18c79eac987321f029440b59',
+ 'references/designing-interfaces/chapter-07-lists-of-things/thumbnail-grid.md': '898644830e2a81de6e8d7e0a936cfc59bbcd340d63e0c09a2065a2d5ed6e958b',
+ 'references/designing-interfaces/chapter-07-lists-of-things/two-panel-selector-or-split-view.md': 'aab00facdbe08f55e42de0feff0df5217bbe6cad9f9926618ccb8e1eebfe2bc6',
+ 'references/designing-interfaces/chapter-08-actions-and-commands/action-panel.md': 'c1c76ee4d8434c83ecabfb8e05f86d0cb5b59d12481df5e06ac2c418a38118fa',
+ 'references/designing-interfaces/chapter-08-actions-and-commands/button-groups.md': '43372222c45a5e85b0937acbc1004e3bd8037583b6426543e71ca05725342cb6',
+ 'references/designing-interfaces/chapter-08-actions-and-commands/cancelability.md': '1652b7bd26d944749263bacad0c6e6bbd973447ca90f5d7da247412641bbe373',
+ 'references/designing-interfaces/chapter-08-actions-and-commands/command-history.md': '5a54154aea3ad681c8c510f2146977acad2fa1186f76bb26c73e1d617792deec',
+ 'references/designing-interfaces/chapter-08-actions-and-commands/hover-or-pop-up-tools.md': '81d165eb3da2594dc8d61fd38ae9f1b01a80e55ab3875851bb259b4d4f445212',
+ 'references/designing-interfaces/chapter-08-actions-and-commands/macros.md': '4fb4699ea9821d6b9f6739cf105d1db688132a1bd72730e7dc3a518897045eab',
+ 'references/designing-interfaces/chapter-08-actions-and-commands/multilevel-undo.md': 'ef1cf506848944d3bc161bffe5dc6de3dda0d8b2c1623f71d3ff1ff258e80dc5',
+ 'references/designing-interfaces/chapter-08-actions-and-commands/patterns.md': '44caaec7ccfc0f446288ec1afad952740cfc25426843e5f454c72e1e7be6317c',
+ 'references/designing-interfaces/chapter-08-actions-and-commands/preview.md': '8c10fec52aff82ff1e84b264a06b9013075369581b6eb7dc07d8b314ccf508be',
+ 'references/designing-interfaces/chapter-08-actions-and-commands/prominent-done-button-or-assumed-next-step.md': '5819364ecf6183078a58119f1e7388f3ed50d4f6d2c3dbb72086a6284fa5bd60',
+ 'references/designing-interfaces/chapter-08-actions-and-commands/smart-menu-items.md': '8cc90ded9759e5fcd78df7f0832163745dfaf04375ae0e35ee5fa03c32847dea',
+ 'references/designing-interfaces/chapter-08-actions-and-commands/spinners-and-loading-indicators.md': '75478a806d1bb4ceaab6a848a76e4e7e6a7fb58cbfc201364f7fa83ee136c1f1',
+ 'references/designing-interfaces/chapter-09-showing-complex-data/data-brushing.md': '1ce3ec54f31e339e32ba2a909441d5084f98fbe3a4d8f84ae5f78081c2ab5413',
+ 'references/designing-interfaces/chapter-09-showing-complex-data/data-spotlight.md': 'f65f5b302eb925f2592817607b8d821952681d620fe904372f3ce5dbad2453cb',
+ 'references/designing-interfaces/chapter-09-showing-complex-data/datatips.md': 'e3fa466814931c079673ffb138431f59101709a96357c0cab7fe1800bef3430d',
+ 'references/designing-interfaces/chapter-09-showing-complex-data/dynamic-queries.md': 'ad2805677dc234e65c044bcab706bfe21cefc7f676cdaf3b783c88499ef0097a',
+ 'references/designing-interfaces/chapter-09-showing-complex-data/multi-y-graph.md': '1f5fad8ad8f6dcd8117f6c414c37fff44a5507d22f54c39e56b22b554289f8b0',
+ 'references/designing-interfaces/chapter-09-showing-complex-data/patterns.md': '2f96f5ed925d601c3f54efd59551895347190dbef5d6ba6b1b06415fdcf64762',
+ 'references/designing-interfaces/chapter-09-showing-complex-data/small-multiples.md': 'ee0f98a6f553df9b33c863e1fedbe52e11d19d15312814f9c2474d5ff4f7c503',
+ 'references/designing-interfaces/chapter-10-forms-and-controls/autocompletion.md': '67067e9d45c749dd9c2ad46954be04eb223a0006a2077afa12a09adc2f27b3ee',
+ 'references/designing-interfaces/chapter-10-forms-and-controls/drop-down-chooser.md': '16518254748e4449858bc1f887dff83e5591c637b145ed4db7730440b770f4c2',
+ 'references/designing-interfaces/chapter-10-forms-and-controls/error-messages.md': '7115663314de31c13c21525d9276f0fd268655783f5b203ff9147a3bd5b83d5d',
+ 'references/designing-interfaces/chapter-10-forms-and-controls/fill-in-the-blanks.md': '2f511b59732dc241624a6cd7952e5d64d4a340a54846f008cbad3d5376ae69d5',
+ 'references/designing-interfaces/chapter-10-forms-and-controls/forgiving-format.md': 'b824086d490c8919b344470eacf4b15e952afe493f753b9112528b36bd5ee119',
+ 'references/designing-interfaces/chapter-10-forms-and-controls/good-defaults-and-smart-prefills.md': '2d632caf55fb4bbd2807af13b8ff8e0ae739346e1d4a6371aa28e531bebb80dd',
+ 'references/designing-interfaces/chapter-10-forms-and-controls/input-hints.md': 'f762baa9208d8a35eec06c7970bc0b0fdeacf91ad38c894a8ff4bb0b52590bb4',
+ 'references/designing-interfaces/chapter-10-forms-and-controls/input-prompt.md': 'e0c912c3c9b2f5952f1924102daa9a46669d733840f24356fcad811761281a8c',
+ 'references/designing-interfaces/chapter-10-forms-and-controls/list-builder.md': '8edc344069e614b611b009fac44c39200ea9facf8624f4b8adb119ba96929199',
+ 'references/designing-interfaces/chapter-10-forms-and-controls/password-strength-meter.md': '3e4360b185b87230ee4ed7bd65229a1ba66e12dc7f1ed2394176573b475e8696',
+ 'references/designing-interfaces/chapter-10-forms-and-controls/patterns.md': '8ee9827f199a649bf8c242c58876fccc21897dd68a1480f87786fb240b9dfe36',
+ 'references/designing-interfaces/chapter-10-forms-and-controls/structured-format.md': 'ae6cc9d790176a6bda3f3977a921dcd101a93b70a0c8686f34baa41860e46db4',
+ 'references/designing-interfaces/chapter-11-ui-systems-and-atomic-design/atomic-design.md': '1cae34b1b9c31340c94d850262e4e156b1068300bdea028c6ebc7e6f22bfdf5e',
+ 'references/designing-interfaces/chapter-11-ui-systems-and-atomic-design/component-based-ui-systems.md': '7a1a48ad99156cbe029f08ecc917fd133a048019d92c689382573734a0b9d6f4',
+ 'references/designing-interfaces/chapter-11-ui-systems-and-atomic-design/patterns.md': '308afe64b40dfb627a3603d20964fbfa585eeccb92d26743e112f714b5f7d6dc',
+ 'references/designing-interfaces/chapter-11-ui-systems-and-atomic-design/ui-frameworks.md': '71107eccc840f36c5fbf1887be45c6bad953b7cca39428fe761c4fc39ac32809',
+ 'references/designing-interfaces/chapter-12-beyond-and-behind-the-screen/anticipatory-systems.md': '639b918b410ddfdd5873f49b95f395353f8c08d01b41c72118cb09c0449c20ec',
+ 'references/designing-interfaces/chapter-12-beyond-and-behind-the-screen/assistive-systems.md': '0fae4dba270c0ff303eeffa990a6e66f15fe30a08ac27adf70f8dbf33c10c69c',
+ 'references/designing-interfaces/chapter-12-beyond-and-behind-the-screen/connected-devices.md': '4867f0611167a7b2a3f207fb2c9b0039120212cb3f9f929ee7566013d5f95597',
+ 'references/designing-interfaces/chapter-12-beyond-and-behind-the-screen/natural-user-interfaces.md': 'fcd3b310f31446968fcb0aa24656d30143e425e858a4a9a096a9bbb7d55606e0',
+ 'references/designing-interfaces/chapter-12-beyond-and-behind-the-screen/patterns.md': '6e727a43e3e8ed33a687f95bec4cbf68e86cc4f6d11c6357702273baff71349a',
+ 'references/designing-interfaces/chapter-12-beyond-and-behind-the-screen/smart-systems.md': '2c981c8107e946677045339c72c2d7845148dee26bf53a3443b6c765e01b51a1',
+ 'references/designing-interfaces/index.md': '244eb873ec6fb95c32c3a78c1676afd3215931ef3b74c82b69d4068d115dbd50',
+ 'references/designing-interfaces/pattern-catalog.json': '0dd5a44d4c34596e6f166094c20e62da9062f82cb32a2aed7f93e1de1bbb9117',
+ 'scripts/ux-ui-review.py': '9f72a6d343246aa6803e32d3d2351e81643d2ba2f61b26a5828f5b6d0cad27ec',
+ 'skills/ui-actions-and-feedback/SKILL.md': '4bf660665436de79c1e77d27b756c143577e52494233145eb9d090dbca9d2fa2',
+ 'skills/ui-data-visualization/SKILL.md': '502442038e8fc75c4074bcf7ebd4b0c6fd5122bbf5dffb7ba46e8b0aaec3c40c',
+ 'skills/ui-design-system/SKILL.md': 'e261f39fbed419f67856036c458a4ee03e7afa0074dc7c9e98d26d35760047ae',
+ 'skills/ui-forms-and-controls/SKILL.md': 'eaf6193a4c32b53d69218cf79c9b94af3920804901ca36fdb75de15d795c74b2',
+ 'skills/ui-layout/SKILL.md': '307dc871c8303c30dc839e9e80bb630b86dbf8e6b449576cf9b51da4d7595a78',
+ 'skills/ui-list-and-collection/SKILL.md': '76b33583b63ea1691943d786e99b6a6f4fb91f4e391577c87c8a825a426df703',
+ 'skills/ui-mobile/SKILL.md': 'bada9a91a0c352b201cc8d61aa33dbf03e3333ecfe53ca82dd3698e98cc4f262',
+ 'skills/ui-visual-design/SKILL.md': '2d6921be937fee4a68d8e177efc2097e29af1108f03373103d803f805f38efd4',
+ 'skills/ux-connected-and-assistive-systems/SKILL.md': '6a6bcfca9a9f81a3dfc2def01d3489b9436314334bc0f416dcf400b4167029f7',
+ 'skills/ux-information-architecture/SKILL.md': '9f03b4aeaf696cb8869de492dfd759c8e464ee7c7cf93d7c9f5403b2e0120a07',
+ 'skills/ux-navigation/SKILL.md': '3b1c1d9af6ea155e03c2b3f542e4584d3c6f50eb5cb9e9d263c26b98f5389be0',
+ 'skills/ux-ui-audit/SKILL.md': 'dafa4ca8623d46fea41557c8b52812dec063424015d2175abf104a8db6d7914d',
+ 'skills/ux-user-behavior/SKILL.md': '62541c4b82e8b376cafe044f9feb4cadd5eab8e3d848f4b12ae518f12b140a55',
+ 'tests/test_native_review.py': '8a3bb8f30dc8ffd6cf8229e30af2b45bc2f138e9216db4e8d855a2b763976e22'}
+
+SENIOR_DS_ROWS = [['system-inventory',
+  'Existing design system inventory',
+  'Uncoordinated new UI duplicates existing components and visual decisions.',
+  'Before any new screen, component, or design-system change.',
+  'Inspect tokens, components, usage sites, Figma library and existing tests; record the current source of truth; '
+  'identify exact reuse or documented gaps.',
+  'Do not bootstrap a new library or globally refactor because a single screen differs; obtain agreement for a '
+  'replacement.',
+  'Search for Button, FormField, and Dialog before building a course creation screen.',
+  'Record actual file paths, variants and reuse choices; confirm no parallel component was introduced without a '
+  'reason.',
+  'https://atomicdesign.bradfrost.com/chapter-2/'],
+ ['token-architecture',
+  'Three-tier token architecture',
+  'Raw values and duplicate names create inconsistent styling and expensive theme changes.',
+  'When defining or extending shared design foundations.',
+  'Use primitive values, semantic role aliases and optional component-specific aliases; resolve references and detect '
+  'cycles; expose semantic tokens to application code.',
+  'Do not create component aliases for every property, leak raw brand values into pages, or duplicate a token with the '
+  'same role.',
+  'Map color.action.primary.background to color.brand.600, then optionally map button.primary.background to the '
+  'semantic action token.',
+  'Change a primitive and theme mapping; verify intended consumers update and unrelated roles do not change.',
+  'https://www.designtokens.org/tr/drafts/format/'],
+ ['color-system',
+  'Semantic color and theme system',
+  'Inconsistent foreground, background and status colors reduce hierarchy and readability.',
+  'When selecting a palette, configuring light/dark themes or styling interactive states.',
+  'Reuse approved palette ramps; map surface, text, border, action and feedback roles; define state pairs and contrast '
+  'checks for each theme.',
+  'Do not choose arbitrary hex values per component or make status meaning depend only on hue.',
+  'Use color.feedback.error.text and color.feedback.error.surface for validation rather than a hardcoded red.',
+  'Measure applicable contrast for actual foreground/background combinations in supported themes and inspect '
+  'focus/error states.',
+  'https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum'],
+ ['typography-system',
+  'Typography and text styles',
+  'Uncontrolled font sizes, weights and line heights make hierarchy inconsistent.',
+  'When defining text variables, designing headings, labels or body copy.',
+  'Define approved font families and numeric scales; create semantic text styles with family, size, weight, '
+  'line-height and letter spacing; reuse styles rather than per-instance overrides.',
+  'Do not create a separate text style for each screen or hardcode arbitrary typography; allow exceptions for '
+  'content-driven needs.',
+  'Use text.heading.page, text.body.md and text.label.sm for a class detail page.',
+  'Test long Vietnamese and English content, zoom and actual font loading; verify semantic style bindings.',
+  'https://www.designtokens.org/tr/drafts/format/'],
+ ['layout-foundations',
+  'Spacing, layout and motion foundations',
+  'Arbitrary spacing, radius, shadows and animation values create visual drift.',
+  'When setting component geometry or responsive screen layouts.',
+  'Choose reusable spacing, radius, elevation and motion scales; use layout primitives with meaningful gaps; define '
+  'content-driven responsive behavior and reduced-motion alternatives.',
+  'Do not force pixel-perfect fixed heights that clip dynamic content, or expose arbitrary magic numbers as public '
+  'tokens.',
+  'Compose a Stack and Grid for a dashboard using space.4, radius.md and surface.raised.',
+  'Resize representative content, increase text size and reduce motion; check alignment and overflow.',
+  'https://www.designtokens.org/tr/drafts/format/'],
+ ['atomic-composition',
+  'Atomic Design composition and responsibility boundaries',
+  'Monolithic screens and duplicated composite UI are difficult to test and reuse.',
+  'When defining reusable component boundaries and page architecture.',
+  'Separate primitive controls, meaningful composites, larger interface sections, layout templates and real-content '
+  'pages; keep domain orchestration above shared components; compose rather than duplicate.',
+  'Do not force every component into a rigid folder hierarchy, split simple behavior unnecessarily or embed business '
+  'rules in generic primitives.',
+  'Compose Button, Input and Field into a SearchField, then into a course toolbar, then a page template.',
+  'Verify a shared primitive works in multiple meaningful contexts without importing feature-specific data or routes.',
+  'https://atomicdesign.bradfrost.com/chapter-2/'],
+ ['reuse-first',
+  'Reuse-first component decision framework',
+  'Teams recreate components despite an equivalent existing contract.',
+  'Whenever a component is proposed or a visual difference appears.',
+  'Find an existing equivalent, configure it, compose it, extend a justified variant, or create a new component only '
+  'if a demonstrated gap remains; document the decision and trade-offs.',
+  'Do not generalize two merely similar components with incompatible semantics, or add unbounded parameters to avoid a '
+  'separate abstraction.',
+  'Use Button with a destructive variant for Delete; do not create DeleteButton just for red styling.',
+  'Show candidate paths and rejected alternatives; check no duplicated styles, state logic or inaccessible fork was '
+  'added.',
+  'https://atomicdesign.bradfrost.com/chapter-2/'],
+ ['component-contract',
+  'Component API, variants and properties',
+  'A component becomes fragile when every consumer overrides internals.',
+  'When defining a public component interface or Figma component set.',
+  'Define purpose, anatomy, semantic variants, sizes, slots and interaction state; specify events and controlled '
+  'behavior; document compatibility and invalid combinations.',
+  'Do not expose unrestricted style props for every internal node or create a Cartesian product of unrelated variant '
+  'dimensions.',
+  'Button accepts intent, size, disabled, pending and optional leading icon; label content remains independent.',
+  'Test valid and invalid combinations, content lengths, pending state, event semantics and public API compatibility.',
+  'https://atomicdesign.bradfrost.com/chapter-2/'],
+ ['states-accessibility',
+  'Component states and accessible interaction',
+  'A visual-only component neglects keyboard, feedback, invalid and recovery states.',
+  'When building or reviewing interactive controls and data-dependent composites.',
+  'Specify relevant default, hover, focus-visible, active, disabled, loading, selected and error states; prefer native '
+  'semantics; implement keyboard behavior and accessible names; verify feedback.',
+  'Do not claim compliance from screenshots, use ARIA instead of required interaction behavior, or implement '
+  'irrelevant states mechanically.',
+  'A Combobox supports keyboard selection, no results, network errors and accessible labeling.',
+  'Complete the primary task using keyboard and verify focus, names, state announcements and error recovery.',
+  'https://www.w3.org/WAI/ARIA/apg/practices/keyboard-interface/'],
+ ['figma-code-parity',
+  'Figma and code contract parity',
+  'Design variables and implemented component values drift over time.',
+  'When establishing a design library or handing off components to development.',
+  'Choose a token source of truth and a deterministic mapping to Figma and code; share semantic names and variant '
+  'contracts; link design and implementation examples; review drift before publishing.',
+  'Do not maintain two independent palettes or detach instances for changes supported by an existing component.',
+  'A Figma Button intent=primary size=md maps to the same code API and semantic tokens.',
+  'Compare representative Figma and code states against token values and property mapping; record exceptions.',
+  'https://www.designtokens.org/tr/drafts/format/'],
+ ['testing-quality-gates',
+  'Component testing and quality gates',
+  'Visual consistency degrades as components evolve across screens and themes.',
+  'When adding, changing or promoting shared UI components.',
+  "Exercise behavior, accessibility, token integrity, variants and visual regression with the project's existing "
+  'tools; compare representative consumer pages; document untested coverage.',
+  'Do not approve changes solely from visual snapshots or install a new framework without a justified need.',
+  'Test Button loading, disabled, icon-only accessible name and theme variants before release.',
+  'Verify tests cover changed contracts and at least one real consumer; list remaining unverified behavior.',
+  'https://www.w3.org/WAI/ARIA/apg/about/introduction/'],
+ ['governance-migration',
+  'Design system ownership and incremental migration',
+  'Shared changes can break many consumers and competing libraries proliferate.',
+  'When adding or changing public tokens/components or migrating legacy UI.',
+  'Assign ownership and versioning; document public contract changes and deprecation; migrate in small compatible '
+  'increments; measure reuse and review exceptions.',
+  'Do not rewrite the whole application to enforce a new token vocabulary or silently break existing consumers.',
+  'Introduce a semantic alias for legacy colors, migrate selected pages, then deprecate the old names after '
+  'verification.',
+  'Show impacted consumers, migration path, rollback approach and evidence that legacy functionality remains intact.',
+  'https://atomicdesign.bradfrost.com/chapter-2/']]
+
+SENIOR_DS_DETAILS = {'atomic-composition': '### Five levels as a reasoning tool\n'
+                       '- Atoms: minimal user-facing primitives such as Button, Input, Icon and Label. Design tokens '
+                       'are foundations used by atoms, not automatically atoms themselves.\n'
+                       '- Molecules: small cohesive compositions such as SearchField, FormField and labeled controls.\n'
+                       '- Organisms: larger reusable sections such as a CourseToolbar or NavigationSidebar.\n'
+                       '- Templates: layout and slots with realistic content constraints but without hardcoding a '
+                       'specific record.\n'
+                       '- Pages: real data, permissions, route context and feature orchestration.\n'
+                       '\n'
+                       'Example: Button + Input → SearchField → StudentToolbar → RecordsTemplate → '
+                       'StudentManagementPage. The levels are not a mandatory implementation order or directory '
+                       'scheme. Start where the current task and existing architecture dictate.\n'
+                       '### Dependency direction\n'
+                       'Shared foundations/primitives must not import feature-specific records, routes, API clients or '
+                       'application permissions. Feature components adapt domain data and wire events; templates '
+                       'define placement and slots; pages orchestrate data and permissions. Keep one clear '
+                       'responsibility per component. Avoid wrappers that only rename a prop or render a single '
+                       'element unless they enforce an important behavior or contract. Respect existing '
+                       'feature-sliced/layered folder conventions and avoid needless atomic folders.',
+ 'color-system': '### Color roles\n'
+                 'Primitives: brand, neutrals and feedback ramps. Semantic groups: surface (canvas, subtle, raised), '
+                 'text (primary, secondary, muted, inverse), border (default, strong, focus), action (primary, '
+                 'secondary, destructive), feedback (success, warning, error, info). Add roles only for a demonstrated '
+                 'purpose.\n'
+                 '### State pairs\n'
+                 'Define foreground/background together for resting, hover, pressed, selected, disabled and '
+                 'focus-visible where relevant. Use the same semantic roles in all themes, with different resolved '
+                 'values. For status, include a label, icon or other non-color signal.\n'
+                 '### Accessibility\n'
+                 'Test the actual rendered foreground and background, including transparency/overlays and hover/focus '
+                 'states. For web text under WCAG 2.2 AA SC 1.4.3, normal text generally requires 4.5:1; large text '
+                 'requires 3:1, subject to documented exceptions. Do not round a failing ratio upward. Check the '
+                 'applicable non-text contrast and focus criteria separately. Never certify the whole UI from palette '
+                 'numbers alone.\n'
+                 '### Design and code\n'
+                 'Figma: create a color primitive collection and semantic aliases with modes when appropriate. Code: '
+                 'consume semantic CSS variables or existing theme APIs; in Tailwind, map design tokens into existing '
+                 'utilities instead of adding arbitrary hex utilities at each call site. Keep brand artwork and '
+                 'externally supplied data colors separate with justified exceptions.',
+ 'component-contract': '### Design contract\n'
+                       'Name by function and semantics (Button, Dialog, SearchField) rather than color or appearance. '
+                       'Document anatomy, content slots, appropriate use, layout constraints, public variants, sizes, '
+                       'supported states, interaction and accessibility. A variant must represent a stable semantic '
+                       'distinction; prefer intention (primary/secondary/destructive) over appearance. Use slots for '
+                       'meaningful content variation and avoid variant combinatorial explosion.\n'
+                       '### API contract\n'
+                       '- Choose typed props and explicit events; use sensible defaults and preserve native element '
+                       'attributes as appropriate. Define controlled vs uncontrolled ownership deliberately. Avoid '
+                       'conflicting props or implied behavior.\n'
+                       '- Distinguish persistent selection (pressed/selected) from temporary hover/focus and '
+                       'asynchronous pending. Keep form submission semantics and accessibility explicit. For icon-only '
+                       'controls require an accessible name. Disable or otherwise guard duplicate execution during '
+                       'pending only when appropriate and preserve feedback.\n'
+                       '- Data fetching, routing and business logic belong in feature adapters unless intrinsic to the '
+                       'component. Prefer composition and stable slots over copying implementation or unrestricted '
+                       'styling escape hatches.\n'
+                       '- Document all public props, defaults, valid combinations, and changes to existing behavior. '
+                       'Example TypeScript contract: see component-contract.example.ts; adapt to existing '
+                       'React/CSS/framework APIs rather than adding a dependency.\n'
+                       '### Figma variant set\n'
+                       'Use variants for intent/size and meaningful interaction state demonstrations; use Boolean, '
+                       'text and instance-swap properties where appropriate. Keep slot and property vocabulary aligned '
+                       'with code, and do not create a variant for each text value.',
+ 'figma-code-parity': '### Setup order\n'
+                      '1. Inspect the existing Figma library and implemented components. Choose design-first, '
+                      'code-first, or managed token pipeline based on team workflow. Clearly name one authoritative '
+                      'token source instead of independent copies.\n'
+                      '2. Map primitive collections, semantic collections and theme modes. Create semantic typography '
+                      'styles and approved geometry variables. Choose a naming mapping such as Figma '
+                      'Color/Text/Primary ↔ color.text.primary ↔ --color-text-primary.\n'
+                      '3. Define Figma component sets with state examples and properties matching the implemented '
+                      'public vocabulary. Use nested instances and slots; avoid detachment to introduce supported '
+                      'changes. Link each canonical component to its code path or component documentation.\n'
+                      '4. Review actual screenshots/variants for default, disabled, pending, focus/error, theme and '
+                      'narrow layout as applicable. Compare bindings and behavior, not simply similar visual pixels.\n'
+                      '5. Publish only reviewed changes; use an agreed synchronization process, changelog and '
+                      'ownership. Export or generate values only with a toolchain the team can maintain.\n'
+                      '### Practical handoff\n'
+                      'Include component name and Figma link, variant/property table, token mapping, responsive '
+                      'constraints, accessibility behavior, realistic text examples and acceptance tests. Mark '
+                      'properties/variables that cannot be bound in a specific tool version and use documented '
+                      'equivalent styles. Do not claim access to Figma or a successful sync without evidence.',
+ 'governance-migration': '### Ownership and evolution\n'
+                         'Assign a maintainer for shared foundations and components. Require a small change proposal '
+                         '(problem, consumers, alternatives, proposed contract, impact, migration, tests). Prefer '
+                         'additive compatible changes; if a breaking change is necessary, document version '
+                         'constraints, migration examples and a timeline. Deprecate rather than instantly delete in '
+                         'active systems. Use feature-local adapters when a domain need is not ready for shared '
+                         'promotion.\n'
+                         '### Incremental migration\n'
+                         'Inventory raw values and duplicates, prioritize high-frequency and high-impact '
+                         'inconsistencies, add semantic aliases, migrate one coherent consumer group at a time, verify '
+                         'behavioral/visual regression and then deprecate legacy names. Do not globally reformat or '
+                         'rewrite unrelated code. Keep a rollback path through compatible adapters or versioned '
+                         'releases.\n'
+                         '### Metrics and exception policy\n'
+                         'Track component adoption, duplicate variants, raw-value exceptions, accessibility defects '
+                         'and migration completion based on actual evidence. Exceptions require a reason, scope, owner '
+                         'and review trigger; avoid permanent hidden overrides. Define who can publish Figma library '
+                         'and code package changes and how both versions are reconciled. A smaller, coherent library '
+                         'is more valuable than component count. Do not impose release tooling without team need.',
+ 'layout-foundations': '### Geometry\n'
+                       'Prefer a small compatible spacing scale. Example optional 4px-base scale: space.1=4px, '
+                       'space.2=8px, space.3=12px, space.4=16px, space.6=24px, space.8=32px. Use existing scale if '
+                       'different. Choose a documented radius scale, border widths, icon sizes and semantic elevation '
+                       'levels; define overlay stacking layers by purpose rather than arbitrary z-index escalation.\n'
+                       '### Layout primitives\n'
+                       'Prefer Flexbox/Grid or existing Stack, Inline, Grid and Container abstractions. Define '
+                       'parent-controlled gap, padding and alignment instead of sibling-specific margins. Respect '
+                       'content sizing, intrinsic width, wrapping, and flexible height. Choose breakpoints from '
+                       'content constraints and product-supported viewport sizes, not a universal device list. '
+                       'Normalize responsive behavior across components; avoid a mobile fork when layout adaptation is '
+                       'sufficient.\n'
+                       '### Motion\n'
+                       'Provide duration/easing roles for enter, exit and emphasis where useful. Use motion to signal '
+                       'state relationships, not decoration. Respect reduced-motion settings and avoid blocking '
+                       'interaction. Check overlays and sticky regions for focus visibility and overflow. Do not '
+                       'tokenize values with no meaningful reuse solely for purity.',
+ 'reuse-first': '### Mandatory decision order\n'
+                '1. Reuse an existing component as-is if the intent, behavior and accessibility match.\n'
+                '2. Configure supported variants, sizes, slots and props.\n'
+                '3. Compose existing pieces when the requirement is a new combination.\n'
+                '4. Extend shared behavior only when the use case is repeatable, compatible, and has a stable '
+                'contract; test existing consumers.\n'
+                '5. Create a new local component when semantics differ or the current API cannot express the need '
+                'without degrading it; promote to shared only after clear demand.\n'
+                '\n'
+                '### Anti-patterns\n'
+                'Do not create PurpleButton, CourseButton or NewButton for a visual difference; use intent-based '
+                'variants. Do not duplicate form field validation or menu keyboard logic. Avoid copy/paste with minor '
+                'styling changes. Do not build an all-purpose MegaComponent with many conditional flags for unrelated '
+                'concerns. Rule of thumb: duplication of a stable interaction contract is higher risk than temporary '
+                'duplication of tiny, unrelated markup. Similar visuals do not imply the same semantics.\n'
+                '### Document exceptions\n'
+                'Identify files inspected, candidates considered, gap, alternatives, decision, scope and follow-up. '
+                'Preserve application data behavior. A new shared component requires clear ownership, a public '
+                'contract, documented use cases and tests.',
+ 'states-accessibility': '### State coverage matrix\n'
+                         'For interactive controls evaluate default, hover (pointer only), focus-visible, '
+                         'active/pressed, selected, disabled, pending/loading, success and invalid/error as '
+                         'applicable. A button does not need an error state merely because an unrelated form can fail. '
+                         'For data containers distinguish initial loading, refresh, empty, no results, error, '
+                         'permission denied and ready states. State shapes must preserve layout stability and truthful '
+                         'feedback.\n'
+                         '### Semantics and interaction\n'
+                         'Prefer native elements for native behavior. Give controls accessible names; label form '
+                         'fields and associate instructions and errors. Avoid clickable divs when a button/link fits. '
+                         'Design meaningful focus order and visible focus, and use component-specific keyboard models '
+                         'from WAI APG where appropriate (e.g. tabs, combobox, menu/dialog). Handle focus restoration '
+                         'and Escape behavior according to component type. Do not use hover-only affordances for '
+                         'essential operations.\n'
+                         '### Robustness and recovery\n'
+                         'Avoid duplicate submissions, preserve entered values on failure, give actionable errors, '
+                         'expose progress truthfully, and support reduced motion and meaningful content zoom/reflow. '
+                         'Keep permission constraints enforced by application/server; disabling a visual control is '
+                         'not authorization. Test keyboard navigation, screen reader names and semantics, color '
+                         'contrast, large text, pointer/touch and asynchronous scenarios. Record tool results and '
+                         'manual evidence; do not claim comprehensive compliance from a limited automated scan.',
+ 'system-inventory': '### Required discovery\n'
+                     '- Inspect package.json and lockfile, design-system directories, CSS variables, Tailwind/theme '
+                     'configuration, component exports, existing primitives and third-party UI library. Do not assume '
+                     'a particular stack.\n'
+                     '- Find usage through source search and import paths, not filename resemblance alone. Read '
+                     'representative component consumers, variants and tests; verify whether a component is generic or '
+                     'domain-specific.\n'
+                     '- If design source is available, inspect published Figma libraries, variables, styles, '
+                     'components and instances; record inaccessible sources explicitly rather than inventing their '
+                     'state.\n'
+                     '- Produce an inventory with component, source path, supported variants, relevant state coverage '
+                     'and reuse opportunity. Identify ownership and the authoritative token source.\n'
+                     '- If no system exists, propose a minimal initial foundation supporting current screens. '
+                     'Introduce only demand-backed primitives. Avoid a large speculative component library.\n'
+                     '\n'
+                     '### Review output\n'
+                     'Record: existing candidate | file/component ID | fit | gap | decision '
+                     '(reuse/configure/compose/extend/new) | evidence. New shared components require an explicit '
+                     'reason and representative consumers.',
+ 'testing-quality-gates': '### Test pyramid for shared UI\n'
+                          '- Token checks: references resolve, no cycles or invalid types; supported modes contain '
+                          'required roles; test actual rendered contrast instead of relying on token names. Prevent '
+                          'uncontrolled raw styling only in owned UI paths; exceptions for data visualization, artwork '
+                          'and explicit third-party boundaries.\n'
+                          '- Component behavior: keyboard, focus, click/submit, controlled/uncontrolled state, '
+                          'disabled/pending, invalid, accessible names and async results where relevant. Prefer '
+                          'existing test runner and accessibility tools.\n'
+                          '- Visual checks: representative variants, light/dark themes, narrow/wide screens, '
+                          'long/empty text and high density. Use Storybook or equivalent only if it already exists or '
+                          'team approves. Screenshots complement interaction testing; they do not verify semantics.\n'
+                          '- Integration: render at least one representative actual consumer, ensure existing API '
+                          'contracts and business logic are preserved. For high-impact component changes inspect '
+                          'several existing consumers. Verify build/lint/type checks when available.\n'
+                          '- Review gate: inventory + reuse decision + token mapping + state matrix + test evidence + '
+                          'rollout impact. Report pass/fail/not tested honestly; no untested compliance claims. Do not '
+                          'fabricate reports or modify unrelated modules to satisfy a checker.',
+ 'token-architecture': '### Token graph\n'
+                       'Use an acyclic reference graph: raw primitives → semantic roles → optional component tokens → '
+                       'consumers. Store raw values in one authoritative source. Semantic names express purpose, not a '
+                       'particular color, screen or numerical value. Examples: color.neutral.900, space.4, '
+                       'color.text.primary, color.surface.canvas, color.action.primary.bg, '
+                       'component.button.primary.bg.\n'
+                       '\n'
+                       '### Naming and ownership\n'
+                       'Choose a project-wide convention for paths and casing. The canonical token key may use dotted '
+                       'notation while CSS uses kebab-case custom properties and Figma uses slash-separated names. '
+                       'Preserve existing names when equivalent; add aliases deliberately and deprecate redundant '
+                       'ones. Metric and semantic names are allowed for primitive and role tiers respectively.\n'
+                       '- Token metadata: type, purpose, allowed use, owner, theme mapping and deprecation status '
+                       'where applicable.\n'
+                       '- Theme modes resolve semantic roles, not duplicated components. Explicitly define each '
+                       'supported theme and fallbacks; avoid a raw color fallback that undermines theme intent.\n'
+                       '- Component aliases are warranted only for a stable, distinct public customization point or '
+                       'deliberate local theme role. Do not create aliases merely to mirror every semantic token.\n'
+                       '- Validate missing references, type mismatches, unsupported modes, cycles, duplicate semantic '
+                       'intent and generated output drift. Choose a compatible export format; the DTCG format is an '
+                       'optional interoperability standard, not a requirement for every existing app.\n'
+                       '\n'
+                       'See tokens.example.css for an illustrative mapping, not a project-wide mandatory palette.',
+ 'typography-system': '### Foundations and semantic roles\n'
+                      'Define font family, size, weight, line-height and letter-spacing as approved foundations. '
+                      'Create semantic compound styles for page heading, section heading, body large/default/small, '
+                      'label and caption. Expose roles that correspond to meaningful hierarchy; do not introduce a new '
+                      'role for each font combination. Example illustrative scale: body.md 16px/24px weight 400, '
+                      'label.md 14px/20px weight 500, heading.section 24px/32px weight 600. Adopt the current product '
+                      'scale if it already works.\n'
+                      '### Figma and implementation\n'
+                      'Use Figma text styles for complete typography recipes; bind individual font/size/weight/spacing '
+                      'variables where supported by the workflow. Maintain consistent names with code tokens. In CSS '
+                      'store reusable custom properties and shared typography classes or existing design primitives. '
+                      'Use rem for text sizing when appropriate, unitless line height in code if the framework '
+                      'supports it, and preserve browser text resizing. Visual roles do not determine heading '
+                      'semantics: select h1/h2/etc according to document structure rather than styling.\n'
+                      '### Robust content\n'
+                      'Test Vietnamese diacritics, English, long names, numbers, missing fonts, browser zoom and text '
+                      'wrapping. Use tabular numerals where comparison benefits, not globally. Never truncate '
+                      'essential content without a way to read the full value. Treat font choice and brand as product '
+                      'decisions, not a default imposed by this skill.'}
+
+SENIOR_DS_EXTRAS = {'component-contract.example.ts': '/** Illustrative public Button contract; integrate with the existing framework.\n'
+                                  ' * It is not a production component implementation nor a mandate to replace APIs.\n'
+                                  ' */\n'
+                                  'type ButtonIntent = "primary" | "secondary" | "destructive";\n'
+                                  'type ButtonSize = "sm" | "md" | "lg";\n'
+                                  '\n'
+                                  'type ButtonContent =\n'
+                                  '  | { label: string; iconOnly?: false; accessibleName?: string }\n'
+                                  '  | { iconOnly: true; icon: unknown; accessibleName: string };\n'
+                                  '\n'
+                                  'type ButtonContract = ButtonContent & {\n'
+                                  '  intent?: ButtonIntent;\n'
+                                  '  size?: ButtonSize;\n'
+                                  '  disabled?: boolean;\n'
+                                  '  pending?: boolean;\n'
+                                  '  type?: "button" | "submit" | "reset";\n'
+                                  '  // Prefer ordinary native click/submit events or current project conventions.\n'
+                                  '  onPress?: () => void;\n'
+                                  '  leadingIcon?: unknown;\n'
+                                  '  trailingIcon?: unknown;\n'
+                                  '};\n'
+                                  '\n'
+                                  '// Defaults: intent=primary, size=md, type=button.\n'
+                                  '// Pending: render honest status and guard duplicate actions where appropriate.\n'
+                                  '// Focus/hover: derived from interaction, not independent visual props.\n'
+                                  '// In a real React implementation use ReactNode/native element event types,\n'
+                                  '// or preserve the existing component API instead of adding a parallel library.\n',
+ 'component-spec-template.md': '# Component specification — [name]\n'
+                               '\n'
+                               '## Problem and ownership\n'
+                               '- User goal and context:\n'
+                               '- Feature-local or shared:\n'
+                               '- Owner / existing source:\n'
+                               '\n'
+                               '## Reuse decision\n'
+                               '| Candidate and evidence | Fit/gap | reuse/configure/compose/extend/new |\n'
+                               '|---|---|---|\n'
+                               '\n'
+                               '## Contract\n'
+                               '- Semantic purpose and anatomy:\n'
+                               '- Public properties, defaults, valid combinations:\n'
+                               '- Content slots, long/empty text, i18n behavior:\n'
+                               '- Events, state ownership, validation:\n'
+                               '- Responsive constraints and theme mapping:\n'
+                               '- Token keys and existing component dependencies:\n'
+                               '\n'
+                               '## Relevant state matrix\n'
+                               '| State | Visual / token roles | Behavior | Accessibility / feedback | Test evidence '
+                               '|\n'
+                               '|---|---|---|---|---|\n'
+                               '| Default | | | | |\n'
+                               '| Focus-visible | | | | |\n'
+                               '| Disabled | | | | |\n'
+                               '| Pending / loading | | | | |\n'
+                               '| Error / invalid | | | | |\n'
+                               '\n'
+                               'Remove irrelevant states with a reason and add other applicable ones (selected, '
+                               'active, empty, no results, etc.).\n'
+                               '\n'
+                               '## Validation & rollout\n'
+                               '- Existing consumers and migration impact:\n'
+                               '- Behavioral tests, visual regressions and accessibility checks:\n'
+                               '- Status per check: pass / fail / not tested (with evidence):\n'
+                               '- Exceptions, owner and review trigger:\n'
+                               '- Versioning, documentation and rollback path:\n',
+ 'design-system-review-template.md': '# Senior design-system review checklist\n'
+                                     '\n'
+                                     'Do not check off items without supporting evidence. Record paths/links, actual '
+                                     'observations, and tests.\n'
+                                     '\n'
+                                     '- [ ] Existing tokens, components, variants and real consumers checked.\n'
+                                     '- [ ] Reuse/configure/compose/extend/create decision justified.\n'
+                                     '- [ ] Shared primitives do not contain feature-domain dependencies.\n'
+                                     '- [ ] New raw values appear only at approved foundations or documented '
+                                     'exceptions.\n'
+                                     '- [ ] Semantic token roles, themes and Figma/code mapping are consistent.\n'
+                                     '- [ ] Typography uses approved semantic text styles and robust content '
+                                     'wrapping.\n'
+                                     '- [ ] Component contract has meaningful variants, slots, events and defaults.\n'
+                                     '- [ ] Relevant visual and async states are defined; keyboard and focus behavior '
+                                     'tested.\n'
+                                     '- [ ] Responsive, text scaling, contrast and accessibility checks verified where '
+                                     'applicable.\n'
+                                     '- [ ] Existing consumers and public APIs preserved or migration documented.\n'
+                                     '- [ ] Actual tests and unverified gaps listed; no unsupported compliance '
+                                     'claims.\n'
+                                     '- [ ] Ownership, versioning, documentation and rollback implications reviewed.\n'
+                                     '\n'
+                                     '## Findings and decisions\n'
+                                     '| Severity | Evidence | Problem | Existing component/token | Remedy/alternative '
+                                     '| Acceptance test | Status |\n'
+                                     '|---|---|---|---|---|---|---|\n'
+                                     '\n'
+                                     '## Output required\n'
+                                     '1. Inventory and reuse decisions.\n'
+                                     '2. Token and component changes, with exact affected paths.\n'
+                                     '3. State and interaction matrix where relevant.\n'
+                                     '4. Tests run and unverified gaps.\n'
+                                     '5. Remaining migration / exception decisions.\n',
+ 'figma-token-mapping.example.md': '# Example Figma-to-code mapping\n'
+                                   '\n'
+                                   'Illustrative names and values only. Adopt existing product tokens and library '
+                                   'contracts.\n'
+                                   '\n'
+                                   '| Level | Figma collection / key | Canonical token key | CSS variable |\n'
+                                   '|---|---|---|---|\n'
+                                   '| Primitive | Primitives / Color/Brand/600 | color.brand.600 | --color-brand-600 '
+                                   '|\n'
+                                   '| Semantic | Semantic / Color/Text/Primary | color.text.primary | '
+                                   '--color-text-primary |\n'
+                                   '| Semantic | Semantic / Color/Action/Primary/Bg | color.action.primary.bg | '
+                                   '--color-action-primary-bg |\n'
+                                   '| Semantic | Semantic / Color/Feedback/Error/Fg | color.feedback.error.fg | '
+                                   '--color-feedback-error-fg |\n'
+                                   '| Component | Components / Button/Primary/Bg | component.button.primary.bg | '
+                                   '--button-primary-bg |\n'
+                                   '| Primitive | Primitives / Space/4 | space.4 | --space-4 |\n'
+                                   '| Text style | Text/Body/Md | text.body.md | --text-body-md-* |\n'
+                                   '| Text style | Text/Heading/Section | text.heading.section | '
+                                   '--text-heading-section-* |\n'
+                                   '\n'
+                                   'Example component set: Button. Variants: Intent (Primary, Secondary, Destructive), '
+                                   'Size (Sm, Md, Lg), relevant visual state examples. Properties: label text, '
+                                   'optional leading/trailing icon (Boolean and instance swap where appropriate). '
+                                   'Distinguish persistent state and transient interaction in the code contract. Map '
+                                   'theme modes to semantic color roles; avoid creating separate replicated buttons '
+                                   'per mode.\n'
+                                   '\n'
+                                   'Use supported variable bindings and complete text styles where typography '
+                                   'attributes cannot be represented by a single variable. Choose a canonical token '
+                                   'source and preserve the mapping through review. Avoid publishing a design-system '
+                                   'change without corresponding implementation review and documentation.\n',
+ 'tokens.example.css': '/* Illustrative token starter, not an imposed brand or drop-in framework reset.\n'
+                       '   Merge with existing tokens and test actual rendered contrast. */\n'
+                       ':root {\n'
+                       '  /* Primitive values: declare raw styling values at this foundation only. */\n'
+                       '  --color-brand-600: #2563eb;\n'
+                       '  --color-brand-700: #1d4ed8;\n'
+                       '  --color-brand-800: #1e40af;\n'
+                       '  --color-brand-300: #93c5fd;\n'
+                       '  --color-neutral-0: #ffffff;\n'
+                       '  --color-neutral-50: #f8fafc;\n'
+                       '  --color-neutral-200: #e2e8f0;\n'
+                       '  --color-neutral-500: #64748b;\n'
+                       '  --color-neutral-700: #334155;\n'
+                       '  --color-neutral-900: #0f172a;\n'
+                       '  --color-red-100: #fee2e2;\n'
+                       '  --color-red-800: #991b1b;\n'
+                       '  --color-red-300: #fca5a5;\n'
+                       '  --color-red-950: #450a0a;\n'
+                       '  --space-1: 0.25rem;\n'
+                       '  --space-2: 0.5rem;\n'
+                       '  --space-3: 0.75rem;\n'
+                       '  --space-4: 1rem;\n'
+                       '  --space-6: 1.5rem;\n'
+                       '  --space-8: 2rem;\n'
+                       '  --radius-sm: 0.25rem;\n'
+                       '  --radius-md: 0.5rem;\n'
+                       '  --radius-lg: 0.75rem;\n'
+                       '  --font-family-sans: system-ui, sans-serif;\n'
+                       '  --font-size-14: 0.875rem;\n'
+                       '  --font-size-16: 1rem;\n'
+                       '  --font-size-24: 1.5rem;\n'
+                       '  --font-weight-regular: 400;\n'
+                       '  --font-weight-medium: 500;\n'
+                       '  --font-weight-semibold: 600;\n'
+                       '  --line-height-body: 1.5;\n'
+                       '  --line-height-heading: 1.3333;\n'
+                       '  --line-height-label: 1.4286;\n'
+                       '  --motion-duration-fast: 150ms;\n'
+                       '  /* Semantic roles: consumers use these names, not primitive palette values. */\n'
+                       '  --color-surface-canvas: var(--color-neutral-50);\n'
+                       '  --color-surface-raised: var(--color-neutral-0);\n'
+                       '  --color-text-primary: var(--color-neutral-900);\n'
+                       '  --color-text-secondary: var(--color-neutral-700);\n'
+                       '  --color-border-default: var(--color-neutral-500);\n'
+                       '  --color-focus-ring: var(--color-brand-600);\n'
+                       '  --color-action-primary-bg: var(--color-brand-600);\n'
+                       '  --color-action-primary-bg-hover: var(--color-brand-700);\n'
+                       '  --color-action-primary-bg-pressed: var(--color-brand-800);\n'
+                       '  --color-action-primary-fg: var(--color-neutral-0);\n'
+                       '  --color-feedback-error-bg: var(--color-red-100);\n'
+                       '  --color-feedback-error-fg: var(--color-red-800);\n'
+                       '  --text-body-md-family: var(--font-family-sans);\n'
+                       '  --text-body-md-size: var(--font-size-16);\n'
+                       '  --text-body-md-weight: var(--font-weight-regular);\n'
+                       '  --text-body-md-line-height: var(--line-height-body);\n'
+                       '  --text-label-md-size: var(--font-size-14);\n'
+                       '  --text-label-md-weight: var(--font-weight-medium);\n'
+                       '  --text-label-md-line-height: var(--line-height-label);\n'
+                       '  --text-heading-section-size: var(--font-size-24);\n'
+                       '  --text-heading-section-weight: var(--font-weight-semibold);\n'
+                       '  --text-heading-section-line-height: var(--line-height-heading);\n'
+                       '  /* Optional component tokens, only when a stable local role is justified. */\n'
+                       '  --button-primary-bg: var(--color-action-primary-bg);\n'
+                       '  --button-primary-fg: var(--color-action-primary-fg);\n'
+                       '  --button-padding-inline: var(--space-4);\n'
+                       '}\n'
+                       ':root[data-theme="dark"] {\n'
+                       '  --color-surface-canvas: var(--color-neutral-900);\n'
+                       '  --color-surface-raised: var(--color-neutral-700);\n'
+                       '  --color-text-primary: var(--color-neutral-0);\n'
+                       '  --color-text-secondary: var(--color-neutral-200);\n'
+                       '  --color-border-default: var(--color-neutral-200);\n'
+                       '  --color-focus-ring: var(--color-brand-300);\n'
+                       '  --color-feedback-error-bg: var(--color-red-950);\n'
+                       '  --color-feedback-error-fg: var(--color-red-300);\n'
+                       '  --color-action-primary-bg: var(--color-brand-700);\n'
+                       '}\n'
+                       '.text-body-md {\n'
+                       '  font-family: var(--text-body-md-family);\n'
+                       '  font-size: var(--text-body-md-size);\n'
+                       '  font-weight: var(--text-body-md-weight);\n'
+                       '  line-height: var(--text-body-md-line-height);\n'
+                       '}\n'
+                       '.text-label-md {\n'
+                       '  font-family: var(--font-family-sans);\n'
+                       '  font-size: var(--text-label-md-size);\n'
+                       '  font-weight: var(--text-label-md-weight);\n'
+                       '  line-height: var(--text-label-md-line-height);\n'
+                       '}\n'
+                       '.text-heading-section {\n'
+                       '  font-family: var(--font-family-sans);\n'
+                       '  font-size: var(--text-heading-section-size);\n'
+                       '  font-weight: var(--text-heading-section-weight);\n'
+                       '  line-height: var(--text-heading-section-line-height);\n'
+                       '}\n'
+                       '@media (prefers-reduced-motion: reduce) {\n'
+                       '  :root { --motion-duration-fast: 0ms; }\n'
+                       '}\n'}
+
+SENIOR_ACCEPTANCE = [
+    "Inventory existing design tokens and component implementations before proposing new UI.",
+    "Record the reuse/configure/compose/extend/create decision and evidence; new shared components require a demonstrated gap.",
+    "Use approved semantic token roles for color, typography, geometry and motion; document exceptions to raw values.",
+    "Maintain meaningful component contracts, variants, states and accessibility instead of copying implementation.",
+    "Verify theme, responsive, keyboard, long-content and existing consumer behavior where applicable.",
+    "Document test evidence, Figma/code mapping, ownership, migration and unverified gaps."
+]
+
+def senior_guide(row):
+    key,name,problem,when,implementation,avoid,example,test,source=row
+    steps=[x.strip().rstrip(".")+"." for x in implementation.split(";")]
+    return "\n".join([
+        "# "+name,"",
+        "**Classification:** Independent senior design-system engineering standard; complementary to Chapter 11, not a named pattern from the book.",
+        "","## Problem",problem,"","## When to choose it",when,"",
+        "## Implementation procedure",*[f"{i}. {step}" for i,step in enumerate(steps,1)],"",
+        "## When not to choose it",avoid,"","## Example: education software",example,"",
+        "## Senior engineering rules",SENIOR_DS_DETAILS[key],"",
+        "## Acceptance test",f"- [ ] {test}",
+        "- [ ] Record evidence, outstanding risks and any justified system exceptions.","",
+        "## Reference",f"Related source: {source}. Practical requirements and examples are independently authored; adopt the existing product design language.",""
+    ])
+
+def senior_index():
+    return "\n".join([
+        "# Senior Design System Standards","",
+        "Independent extension of ui-design-system; always begin with inventory and reuse-first. These standards are not additional named patterns from Designing Interfaces.","",
+        "## Mandatory decision sequence","",
+        "Reuse → Configure → Compose → Extend → Create. Avoid both gratuitous duplicate components and premature abstractions. Document a new component only when the existing contract cannot meet a meaningful need.","",
+        "| Standard | When to consult |","|---|---|",
+        *[f"| [{r[1]}]({r[0]}.md) | {r[3]} |" for r in SENIOR_DS_ROWS],"",
+        "## Examples and templates","",
+        *[f"- [{name}]({name})" for name in SENIOR_DS_EXTRAS],"",
+        "## Required review evidence","",
+        *[f"- [ ] {x}" for x in SENIOR_ACCEPTANCE],""
+    ])
+
+def plan(root):
+    files,links=plan_v4(root)
+    base=root/"references"/"design-system"
+    folder=root/"skills"/"ui-design-system"/"references"
+    docs={row[0]+".md":senior_guide(row) for row in SENIOR_DS_ROWS}
+    docs["senior-standards.md"]=senior_index()
+    docs.update(SENIOR_DS_EXTRAS)
+    docs["tokens.example.css"]=docs["tokens.example.css"].replace("--color-action-primary-bg: var(--color-brand-700);\n}", "--color-action-primary-bg: var(--color-brand-700);\n  --color-action-primary-bg-hover: var(--color-brand-600);\n}")
+    for name,body in docs.items():
+        path=base/name
+        files[path]=body
+        link=folder/name
+        links[link]=os.path.relpath(path,link.parent)
+    # Expand the review manifest with independent standards without inflating book pattern counts.
+    catpath=root/"references"/"designing-interfaces"/"pattern-catalog.json"
+    catalog=json.loads(files[catpath])
+    catalog["skills"]["ui-design-system"]["acceptance"]+=SENIOR_ACCEPTANCE
+    for row in SENIOR_DS_ROWS:
+        catalog["patterns"].append({"name":row[1],"chapter":"11 extension","skill":"ui-design-system",
+                    "classification":"Independent senior design-system engineering standard (not a named book pattern)",
+                    "reference":f"references/design-system/{row[0]}.md"})
+    files[catpath]=json.dumps(catalog,ensure_ascii=False,indent=2)+"\n"
+    index_path=root/"references"/"designing-interfaces"/"index.md"
+    files[index_path]+="\n## Independent senior design-system extension\n\n- [12 senior engineering standards and examples](../design-system/senior-standards.md) (not counted as book patterns).\n"
+    audit_path=root/"references"/"designing-interfaces"/"audit"/"pattern-catalog.md"
+    files[audit_path]+="\n## Senior design-system extension\n\nFor reuse, token, component-contract, typography or governance findings, activate ui-design-system and consult the canonical repository path references/design-system/senior-standards.md. These independent standards are not book patterns.\n"
+    # Permit exactly the two canonical reference roots, never arbitrary external files.
+    hookpath=root/"scripts"/"ux-ui-review.py"
+    old=files[hookpath]
+    new=old.replace('if not path.is_relative_to(ROOT/"references"/"designing-interfaces"):',
+                    'if not any(path.is_relative_to(ROOT/"references"/area) for area in ("designing-interfaces", "design-system")):')
+    if new==old:raise ValueError("Shared review engine source changed unexpectedly")
+    new=new.replace('VI = {','VI = {\n    "tái sử dụng":"reuse existing component duplicate", "màu sắc":"color palette theme",\n    "biến màu":"color variable token", "kiểu chữ":"typography text style", "chữ":"typography text",\n    "thành phần":"component", "thiết kế hệ thống":"design system", "đồng nhất":"consistency semantic",\n    "kích thước":"size spacing", "khoảng cách":"spacing gap", "tái cấu trúc":"migration refactor",')
+    files[hookpath]=new
+    path=root/"skills"/"ui-design-system"/"SKILL.md"
+    s=files[path]
+    front=s.split("---",2)
+    front[1]='\nname: ui-design-system\ndescription: '+json.dumps("Establish, audit, and evolve a reusable design system with senior-level engineering judgment. Use when asked to define color/text variables, design tokens, typography, atomic design, Figma and code component contracts, reusable UI primitives, variants, component states, theme consistency, accessibility, or a reuse-first component strategy.")+'\n'
+    s="---".join(front)
+    mandatory="""## Senior design system rules — mandatory
+
+Read [references/senior-standards.md](references/senior-standards.md) and select the relevant standards. For every new component or screen, inspect actual existing components, exports, usages, tokens and libraries first. Do not assume a framework, brand palette or Figma access. Do not introduce an alternate system while a compatible system exists.
+
+### Reuse-first decision
+Follow **reuse → configure → compose → extend → create** in that order. Document evidence and the reason for moving to the next option. Create a new component only when its distinct contract or demonstrated gap justifies it. Avoid both copy-paste forks and speculative abstraction.
+
+### Design foundations
+- Canonical tokens: primitive values → semantic roles → optional component tokens. Use semantic roles in UI code. Never introduce arbitrary styling values into owned reusable components without a documented exception.
+- Reuse semantic color roles, theme mappings, text styles, spacing, radius, elevation and motion. Test meaningful contrast and content behavior rather than importing an arbitrary palette.
+- Atomic Design is a composition methodology, not an enforced folder structure; keep shared components independent of feature-specific orchestration.
+- Align Figma variable/style names with code contracts; use the existing tooling and maintain one source of truth.
+
+### Component review
+Use [references/component-spec-template.md](references/component-spec-template.md) for new or materially changed shared components. Require meaningful public props, variants, slots, state ownership, accessible names, focus and keyboard behavior, responsive constraints, asynchronous feedback and real consumer tests. Review applicable state coverage rather than adding meaningless variants.
+
+### Required final output
+Use [references/design-system-review-template.md](references/design-system-review-template.md) and provide:
+1. Inventory with exact paths or verified Figma references.
+2. Reuse decisions and alternatives; reasons for any new component or token.
+3. Proposed token mapping, component contract, interaction states and compatibility.
+4. Actual verification evidence, untested gaps, affected consumers and migration/ownership decisions.
+
+Prefer small, compatible changes over system-wide rewrites. Do not claim compliance or design/code parity unless actually verified. The examples [references/tokens.example.css](references/tokens.example.css), [references/component-contract.example.ts](references/component-contract.example.ts) and [references/figma-token-mapping.example.md](references/figma-token-mapping.example.md) are optional starting points, not a prescribed style or dependency.
+ 
+"""
+    s=s.replace("## Workflow\n",mandatory+"\n## Workflow\n",1)
+    files[path]=s
+    files[root/"tests"/"test_design_system.py"]='"""Verify senior standards integration without running a live UI or AI model."""\nimport json\nimport subprocess\nimport sys\nimport re\nimport unittest\nfrom pathlib import Path\n\nROOT=Path(__file__).resolve().parent.parent\n\nclass SeniorDesignSystem(unittest.TestCase):\n    def test_shared_reference_links(self):\n        base=ROOT/"references"/"design-system"\n        skill=ROOT/"skills"/"ui-design-system"/"references"\n        for p in base.iterdir():\n            self.assertTrue((skill/p.name).is_symlink(),p)\n            self.assertEqual((skill/p.name).resolve(),p.resolve())\n    def test_manifest_and_review(self):\n        catalog=json.loads((ROOT/"references"/"designing-interfaces"/"pattern-catalog.json").read_text())\n        standards=[p for p in catalog["patterns"] if p["reference"].startswith("references/design-system/")]\n        self.assertEqual(len(standards),12)\n        self.assertEqual(len(catalog["patterns"]),122)\n        result=subprocess.run([sys.executable,str(ROOT/"scripts"/"ux-ui-review.py"),"--skill","ui-design-system","--phase","before","--task","tái sử dụng component, color variable và text style","--format","json"],capture_output=True,text=True,check=True)\n        data=json.loads(result.stdout)\n        self.assertTrue(any(x["reference"].startswith("references/design-system/") for x in data["candidate_patterns"]))\n        self.assertIn("Reuse-first component decision framework",[x["pattern"] for x in data["candidate_patterns"]])\n        self.assertTrue(any("Reuse" in s or "reuse" in s for s in data["acceptance_checklist"]))\n    def test_example_token_aliases(self):\n        text=(ROOT/"references"/"design-system"/"tokens.example.css").read_text()\n        keys=set(re.findall(r"(--[\\w-]+)\\s*:",text))\n        refs=set(re.findall(r"var\\((--[\\w-]+)\\)",text))\n        self.assertFalse(refs-keys,"Unresolved sample token aliases")\n    def test_example_palette_text_contrast(self):\n        def lum(hexcode):\n            v=[int(hexcode[i:i+2],16)/255 for i in (1,3,5)]\n            v=[x/12.92 if x<=0.04045 else ((x+0.055)/1.055)**2.4 for x in v]\n            return sum(a*b for a,b in zip(v,(0.2126,0.7152,0.0722)))\n        # Illustrative text color pairs only; not a rendered accessibility audit.\n        for a,b in [("#ffffff","#2563eb"),("#ffffff","#1d4ed8"),("#ffffff","#1e40af"),("#0f172a","#f8fafc"),("#334155","#ffffff"),("#991b1b","#fee2e2"),("#ffffff","#0f172a"),("#e2e8f0","#334155"),("#fca5a5","#450a0a")]:\n            lo,hi=sorted((lum(a),lum(b)))\n            self.assertGreaterEqual((hi+.05)/(lo+.05),4.5,(a,b))\nif __name__=="__main__":unittest.main()\n'
+    # Hand-written skill: its files in this repository are the source, not strings in this script.
+    source=Path(__file__).resolve().parent/"skills"/"ui-component-builder"
+    for item in ("SKILL.md","assets/tokens.css","scripts/check_tokens.py","references/research.md"):
+        files[root/"skills"/source.name/item]=(source/item).read_text(encoding="utf-8")
+    for directory in (".agents",".claude"):
+        link=root/directory/"skills"/source.name
+        links[link]=os.path.relpath(root/"skills"/source.name,link.parent)
+    return files,links
+
+
 def is_known_previous(path,root):
     if not path.is_file() or path.is_symlink():return False
     try:rel=path.relative_to(root).as_posix()
     except ValueError:return False
     digest=hashlib.sha256(path.read_bytes()).hexdigest()
-    return any(h.get(rel)==digest for h in (V1_HASHES,V2_HASHES,V3_HASHES))
+    return any(h.get(rel)==digest for h in (V1_HASHES,V2_HASHES,V3_HASHES,V4_HASHES))
 
 def safe_parent(path,root):
     for parent in path.parents:
@@ -1722,7 +2587,7 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--target",type=Path,default=Path.cwd())
     p.add_argument("--dry-run",action="store_true")
-    p.add_argument("--upgrade",action="store_true",help="Upgrade pristine v1/v2/v3 outputs; preserve edits.")
+    p.add_argument("--upgrade",action="store_true",help="Upgrade pristine v1/v2/v3/v4 outputs; preserve edits.")
     args=p.parse_args()
     root=args.target.resolve()
     files,links=plan(root)
@@ -1763,6 +2628,6 @@ def main():
                 path.symlink_to(target,target_is_directory=path.parent.name=="skills")
             if not path.exists():raise OSError(f"Broken generated symlink: {path}")
         print(f"{path} -> {target}")
-    print(f"{len(CHAPTER_SKILLS)} skills, {len(ROWS)} guides, {len(files)} regular files, {len(links)} symlinks; "+("dry run" if args.dry_run else "complete"))
+    print(f"{len(CHAPTER_SKILLS)+1} skills, {len(ROWS)} book-related guides + {len(SENIOR_DS_ROWS)} senior standards, {len(files)} regular files, {len(links)} symlinks; "+("dry run" if args.dry_run else "complete"))
 
 if __name__=="__main__":main()

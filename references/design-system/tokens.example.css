@@ -1,0 +1,99 @@
+/* Illustrative token starter, not an imposed brand or drop-in framework reset.
+   Merge with existing tokens and test actual rendered contrast. */
+:root {
+  /* Primitive values: declare raw styling values at this foundation only. */
+  --color-brand-600: #2563eb;
+  --color-brand-700: #1d4ed8;
+  --color-brand-800: #1e40af;
+  --color-brand-300: #93c5fd;
+  --color-neutral-0: #ffffff;
+  --color-neutral-50: #f8fafc;
+  --color-neutral-200: #e2e8f0;
+  --color-neutral-500: #64748b;
+  --color-neutral-700: #334155;
+  --color-neutral-900: #0f172a;
+  --color-red-100: #fee2e2;
+  --color-red-800: #991b1b;
+  --color-red-300: #fca5a5;
+  --color-red-950: #450a0a;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --font-family-sans: system-ui, sans-serif;
+  --font-size-14: 0.875rem;
+  --font-size-16: 1rem;
+  --font-size-24: 1.5rem;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --line-height-body: 1.5;
+  --line-height-heading: 1.3333;
+  --line-height-label: 1.4286;
+  --motion-duration-fast: 150ms;
+  /* Semantic roles: consumers use these names, not primitive palette values. */
+  --color-surface-canvas: var(--color-neutral-50);
+  --color-surface-raised: var(--color-neutral-0);
+  --color-text-primary: var(--color-neutral-900);
+  --color-text-secondary: var(--color-neutral-700);
+  --color-border-default: var(--color-neutral-500);
+  --color-focus-ring: var(--color-brand-600);
+  --color-action-primary-bg: var(--color-brand-600);
+  --color-action-primary-bg-hover: var(--color-brand-700);
+  --color-action-primary-bg-pressed: var(--color-brand-800);
+  --color-action-primary-fg: var(--color-neutral-0);
+  --color-feedback-error-bg: var(--color-red-100);
+  --color-feedback-error-fg: var(--color-red-800);
+  --text-body-md-family: var(--font-family-sans);
+  --text-body-md-size: var(--font-size-16);
+  --text-body-md-weight: var(--font-weight-regular);
+  --text-body-md-line-height: var(--line-height-body);
+  --text-label-md-size: var(--font-size-14);
+  --text-label-md-weight: var(--font-weight-medium);
+  --text-label-md-line-height: var(--line-height-label);
+  --text-heading-section-size: var(--font-size-24);
+  --text-heading-section-weight: var(--font-weight-semibold);
+  --text-heading-section-line-height: var(--line-height-heading);
+  /* Optional component tokens, only when a stable local role is justified. */
+  --button-primary-bg: var(--color-action-primary-bg);
+  --button-primary-fg: var(--color-action-primary-fg);
+  --button-padding-inline: var(--space-4);
+}
+:root[data-theme="dark"] {
+  --color-surface-canvas: var(--color-neutral-900);
+  --color-surface-raised: var(--color-neutral-700);
+  --color-text-primary: var(--color-neutral-0);
+  --color-text-secondary: var(--color-neutral-200);
+  --color-border-default: var(--color-neutral-200);
+  --color-focus-ring: var(--color-brand-300);
+  --color-feedback-error-bg: var(--color-red-950);
+  --color-feedback-error-fg: var(--color-red-300);
+  --color-action-primary-bg: var(--color-brand-700);
+  --color-action-primary-bg-hover: var(--color-brand-600);
+}
+.text-body-md {
+  font-family: var(--text-body-md-family);
+  font-size: var(--text-body-md-size);
+  font-weight: var(--text-body-md-weight);
+  line-height: var(--text-body-md-line-height);
+}
+.text-label-md {
+  font-family: var(--font-family-sans);
+  font-size: var(--text-label-md-size);
+  font-weight: var(--text-label-md-weight);
+  line-height: var(--text-label-md-line-height);
+}
+.text-heading-section {
+  font-family: var(--font-family-sans);
+  font-size: var(--text-heading-section-size);
+  font-weight: var(--text-heading-section-weight);
+  line-height: var(--text-heading-section-line-height);
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --motion-duration-fast: 0ms; }
+}

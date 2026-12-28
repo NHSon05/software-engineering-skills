@@ -1,4 +1,4 @@
-# Designing Interfaces — UX/UI skill catalog v4.0
+# Designing Interfaces — UX/UI skill catalog v5.0
 
 Reference edition: *Designing Interfaces*, 3rd ed., Jenifer Tidwell, Charles Brewer, Aynne Valencia.
 Primary source for names and classification: https://www.oreilly.com/library/view/designing-interfaces-3rd/9781492051954/. Original application guidance, not the textbook's wording or illustrations.
@@ -169,3 +169,7 @@ Coverage: 92 entries under the named-pattern headings in chapters 1–4 and 6–
 - **Natural user interfaces** — When an alternate input method materially improves context of use. (skill ux-connected-and-assistive-systems, references/natural-user-interfaces.md)
 
 Use ux-ui-audit to identify the relevant problem before choosing a pattern. Select the relevant skill and read its individual guides, then test the task and disclose uncertainty.
+
+## Senior design-system extension
+
+For reuse, token, component-contract, typography or governance findings, activate ui-design-system and consult the canonical repository path references/design-system/senior-standards.md. These independent standards are not book patterns.
